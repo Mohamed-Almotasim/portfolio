@@ -276,6 +276,14 @@ class _Pitch extends ConsumerWidget {
                   ),
               ],
             ),
+            if (profile.resumeUrl != null) ...[
+              const SizedBox(height: AppSpacing.s16),
+              OutlinedButton(
+                onPressed: () =>
+                    openLink(context, ref, Uri.parse(profile.resumeUrl!)),
+                child: Text(l10n.downloadCv),
+              ),
+            ],
           ],
         ),
       ),

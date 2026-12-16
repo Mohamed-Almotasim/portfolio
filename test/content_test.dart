@@ -98,38 +98,41 @@ void main() {
     }
   });
 
-  testWidgets('hero Download CV button launches relative CV.pdf in EN and AR', (
-    tester,
-  ) async {
-    final launched = <Uri>[];
-    await pumpApp(
-      tester,
-      overrides: [
-        linkLauncherProvider.overrideWithValue((uri) async {
-          launched.add(uri);
-          return true;
-        }),
-      ],
-    );
-    final button = find.widgetWithText(OutlinedButton, 'Download CV');
-    expect(button, findsOneWidget);
-    await tester.tap(button);
-    await settle(tester);
-    expect(launched.single, Uri.parse('CV.pdf'));
+  testWidgets(
+    'contact Download CV button launches relative CV.pdf in EN and AR',
+    (tester) async {
+      final launched = <Uri>[];
+      await pumpApp(
+        tester,
+        path: AppRoutes.contact,
+        size: const Size(1280, 1800),
+        overrides: [
+          linkLauncherProvider.overrideWithValue((uri) async {
+            launched.add(uri);
+            return true;
+          }),
+        ],
+      );
+      final button = find.widgetWithText(OutlinedButton, 'Download CV');
+      expect(button, findsOneWidget);
+      await tester.tap(button);
+      await settle(tester);
+      expect(launched.single, Uri.parse('CV.pdf'));
 
-    ProviderScope.containerOf(
-      tester.element(button),
-    ).read(localeProvider.notifier).set(const Locale('ar'));
-    await settle(tester);
-    final arButton = find.widgetWithText(
-      OutlinedButton,
-      'تحميل السيرة الذاتية',
-    );
-    expect(arButton, findsOneWidget);
-    await tester.tap(arButton);
-    await settle(tester);
-    expect(launched.last, Uri.parse('CV.pdf'));
-  });
+      ProviderScope.containerOf(
+        tester.element(button),
+      ).read(localeProvider.notifier).set(const Locale('ar'));
+      await settle(tester);
+      final arButton = find.widgetWithText(
+        OutlinedButton,
+        'تحميل السيرة الذاتية',
+      );
+      expect(arButton, findsOneWidget);
+      await tester.tap(arButton);
+      await settle(tester);
+      expect(launched.last, Uri.parse('CV.pdf'));
+    },
+  );
 
   test('featured provider returns only featured case studies', () {
     final container = ProviderContainer();
