@@ -19,7 +19,8 @@ const profile = Profile(
   tagline: 'Flutter apps, taken to release.',
   shortBio:
       'Freelance Flutter developer since 2020. I build data-heavy, role-based '
-      'apps and take over unfinished codebases to get them released. '
+      'apps, wire automation in behind them so they run themselves, and take '
+      'over unfinished codebases to get them released. '
       'Switch on Inspect to see how this site is put together.',
   location: 'Khartoum, Sudan',
   photo: 'assets/images/profile.jpg',
@@ -259,7 +260,8 @@ const serviceOfferings = [
     title: 'Flutter App Development',
     description:
         'Custom apps, from single-purpose tools to multi-role, data-heavy '
-        'systems.',
+        'systems — with automation available as an add-on, scoped and priced '
+        'separately.',
     deliverables: ['Production app', 'Source code', 'Google Play release'],
     icon: Icons.phone_android,
   ),
@@ -278,6 +280,20 @@ const serviceOfferings = [
         'included.',
     deliverables: ['Reusable widgets', 'Responsive layouts', 'RTL support'],
     icon: Icons.design_services,
+  ),
+  ServiceOffering(
+    title: 'Automation & AI Add-on',
+    description:
+        'Alerts, reports and follow-ups that happen on their own: order '
+        'notifications, low-stock warnings, daily summaries, a chatbot that '
+        'answers from your own data. Added to a new app or wired into the one '
+        'you already have.',
+    deliverables: [
+      'n8n workflows',
+      'Telegram & email alerts',
+      'Chatbot & API integrations',
+    ],
+    icon: Icons.account_tree_outlined,
   ),
 ];
 
@@ -378,6 +394,23 @@ const engagementModels = [
     bestFor: 'Teams that ship continuously',
     icon: Icons.autorenew,
   ),
+  EngagementModel(
+    title: 'Automation & AI Add-on',
+    description:
+        'Your app already collects the data. Automation acts on it: a seller '
+        'alerted the second an order lands, a manager notified when a check-in '
+        'is missed, a daily report in your inbox every night, a quote request '
+        'that escalates itself when nobody replies. I build these with n8n '
+        'and wire them into your app or backend. Hosting is yours; the '
+        'workflows and documentation are handed over with the code.',
+    bestFor: 'Apps that need alerts, daily reports or AI follow-ups',
+    deliverables: [
+      'n8n workflows',
+      'Alerts & daily reports',
+      'Chatbot & API integrations',
+    ],
+    icon: Icons.account_tree_outlined,
+  ),
 ];
 
 // TODO(me): rewrite in your own words; keep only what is true for you.
@@ -394,6 +427,14 @@ const faqs = [
         'Yes, that is a large part of my work. I learn the codebase, finish '
         'what is missing and prepare it for release, without a rewrite '
         'unless one is clearly cheaper.',
+  ),
+  FaqItem(
+    question: 'Can you add automation or AI to my existing app?',
+    answer:
+        'Yes. Alerts, reports, follow-ups and chatbots can be wired into an '
+        'app you already have, without rebuilding it. It is scoped and priced '
+        'as an add-on, and I will tell you plainly what it can and cannot do '
+        'before we start.',
   ),
   FaqItem(
     question: 'What happens after handover?',

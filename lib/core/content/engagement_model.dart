@@ -8,6 +8,7 @@ class EngagementModel {
     required this.bestFor,
     required this.icon,
     this.price,
+    this.deliverables,
   });
 
   final String title;
@@ -15,4 +16,5 @@ class EngagementModel {
   final String bestFor;
   final IconData icon;
   final String? price;
+  final List<String>? deliverables;
 }

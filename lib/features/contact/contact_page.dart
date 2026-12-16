@@ -192,7 +192,9 @@ class _Engagements extends ConsumerWidget {
                 SizedBox(
                   width: 300,
                   child: Text(
-                    l10n.ctBestFor(m.bestFor) +
+                    (m.deliverables != null
+                            ? m.deliverables!.join('\n')
+                            : l10n.ctBestFor(m.bestFor)) +
                         (m.price == null ? '' : '\n${l10n.ctFrom(m.price!)}'),
                     style: mute?.copyWith(height: 1.8),
                   ),
