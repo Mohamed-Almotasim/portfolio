@@ -44,7 +44,7 @@ const profile = Profile(
       icon: Icons.storefront,
     ),
   ],
-  // TODO(me): resumeUrl: 'https://…/resume.pdf',
+  resumeUrl: 'CV.pdf',
 );
 
 /// Where the inspector's "View source" links point: `<repo>/blob/<branch>/`

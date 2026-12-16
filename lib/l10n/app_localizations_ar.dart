@@ -73,6 +73,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get seeTheWork => 'شاهد الأعمال';
 
   @override
+  String get downloadCv => 'تحميل السيرة الذاتية';
+
+  @override
   String get sectionSelectedWork => 'أعمال مختارة';
 
   @override

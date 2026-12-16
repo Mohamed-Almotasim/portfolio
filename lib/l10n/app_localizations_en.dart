@@ -74,6 +74,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get seeTheWork => 'See the work';
 
   @override
+  String get downloadCv => 'Download CV';
+
+  @override
   String get sectionSelectedWork => 'Selected work';
 
   @override

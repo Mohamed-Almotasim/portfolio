@@ -9,7 +9,9 @@ final linkLauncherProvider = Provider<LinkLauncher>(
   (ref) =>
       (uri) => launchUrl(
         uri,
-        webOnlyWindowName: uri.scheme.startsWith('http') ? '_blank' : '_self',
+        webOnlyWindowName: uri.scheme.isEmpty || uri.scheme.startsWith('http')
+            ? '_blank'
+            : '_self',
       ),
 );
 

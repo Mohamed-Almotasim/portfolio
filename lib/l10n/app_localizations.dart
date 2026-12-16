@@ -224,6 +224,12 @@ abstract class AppLocalizations {
   /// **'See the work'**
   String get seeTheWork;
 
+  /// No description provided for @downloadCv.
+  ///
+  /// In en, this message translates to:
+  /// **'Download CV'**
+  String get downloadCv;
+
   /// No description provided for @sectionSelectedWork.
   ///
   /// In en, this message translates to:

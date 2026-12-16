@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:portfolio/core/content/portfolio_content.dart';
 import 'package:portfolio/core/routing/app_router.dart';
 import 'package:portfolio/core/routing/app_routes.dart';
+import 'package:portfolio/core/state/locale_provider.dart';
 import 'package:portfolio/features/work/case_studies_provider.dart';
 import 'package:portfolio/shared/utils/link_launcher.dart';
 import 'package:portfolio/shared/widgets/app_footer.dart';
@@ -41,6 +42,7 @@ void main() {
     );
     expect(socials['Fiverr'], 'https://www.fiverr.com/mohamedalmotasi');
     expect(profile.email, 'moalmotasim98@gmail.com');
+    expect(profile.resumeUrl, 'CV.pdf');
     expect(fiverrProfileUrl, 'https://www.fiverr.com/mohamedalmotasi');
     expect(
       caseStudies.singleWhere((s) => s.slug == 'dukkan').realLinks.single.url,
@@ -94,6 +96,39 @@ void main() {
       await settle(tester);
       expect(launched.last, Uri.parse(destination), reason: label);
     }
+  });
+
+  testWidgets('hero Download CV button launches relative CV.pdf in EN and AR', (
+    tester,
+  ) async {
+    final launched = <Uri>[];
+    await pumpApp(
+      tester,
+      overrides: [
+        linkLauncherProvider.overrideWithValue((uri) async {
+          launched.add(uri);
+          return true;
+        }),
+      ],
+    );
+    final button = find.widgetWithText(OutlinedButton, 'Download CV');
+    expect(button, findsOneWidget);
+    await tester.tap(button);
+    await settle(tester);
+    expect(launched.single, Uri.parse('CV.pdf'));
+
+    ProviderScope.containerOf(
+      tester.element(button),
+    ).read(localeProvider.notifier).set(const Locale('ar'));
+    await settle(tester);
+    final arButton = find.widgetWithText(
+      OutlinedButton,
+      'تحميل السيرة الذاتية',
+    );
+    expect(arButton, findsOneWidget);
+    await tester.tap(arButton);
+    await settle(tester);
+    expect(launched.last, Uri.parse('CV.pdf'));
   });
 
   test('featured provider returns only featured case studies', () {

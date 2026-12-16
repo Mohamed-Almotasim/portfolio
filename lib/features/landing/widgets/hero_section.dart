@@ -9,6 +9,7 @@ import 'package:portfolio/core/theme/app_typography.dart';
 import 'package:portfolio/features/landing/widgets/live_specimen.dart';
 import 'package:portfolio/l10n/app_localizations.dart';
 import 'package:portfolio/shared/layout/inspectable.dart';
+import 'package:portfolio/shared/utils/link_launcher.dart';
 import 'package:portfolio/shared/widgets/spec_marks.dart';
 
 /// Title block of the drawing set: ruler, one statement across the full
@@ -66,6 +67,12 @@ class HeroSection extends ConsumerWidget {
               onPressed: () => context.go(AppRoutes.work),
               child: Text(l10n.seeTheWork),
             ),
+            if (profile.resumeUrl != null)
+              OutlinedButton(
+                onPressed: () =>
+                    openLink(context, ref, Uri.parse(profile.resumeUrl!)),
+                child: Text(l10n.downloadCv),
+              ),
           ],
         ),
         const SizedBox(height: AppSpacing.s32),
@@ -99,7 +106,7 @@ class HeroSection extends ConsumerWidget {
       note:
           'Ruler, one full-width statement, then pitch and specimen split '
           '5/6. Under 900 px they stack, so neither column gets squeezed.',
-      source: 'lib/features/landing/widgets/hero_section.dart:97',
+      source: 'lib/features/landing/widgets/hero_section.dart:104',
       tokens: const ['AppSpacing.s64', 'AppSpacing.s48', 'AppSpacing.s32'],
       child: LayoutBuilder(
         builder: (context, c) {
@@ -115,7 +122,7 @@ class HeroSection extends ConsumerWidget {
                     'Size is width / 7.6, clamped 36–88, with a 9.2em '
                     'measure: the tagline holds two balanced lines at any '
                     'width.',
-                source: 'lib/features/landing/widgets/hero_section.dart:112',
+                source: 'lib/features/landing/widgets/hero_section.dart:119',
                 tokens: const ['displayLarge', 'AppDecorations.typeScale'],
                 child: statement(c.maxWidth),
               ),
