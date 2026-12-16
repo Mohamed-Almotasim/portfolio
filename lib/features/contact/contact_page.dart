@@ -86,6 +86,20 @@ class ContactPage extends ConsumerWidget {
             constraints: const BoxConstraints(maxWidth: 640),
             child: Text(l10n.ctLead, style: AppTypography.lead(context)),
           ),
+          const SizedBox(height: AppSpacing.s16),
+          Wrap(
+            spacing: AppSpacing.s8,
+            runSpacing: AppSpacing.s4,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(l10n.ctStartingPrice, style: text.bodyMedium),
+              TextButton(
+                onPressed: () =>
+                    openLink(context, ref, Uri.parse(content.fiverrProfileUrl)),
+                child: Text(l10n.ctFiverrPackages),
+              ),
+            ],
+          ),
           const SizedBox(height: AppSpacing.s64),
           LayoutBuilder(
             builder: (context, c) {

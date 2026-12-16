@@ -34,13 +34,12 @@ const profile = Profile(
     ),
     SocialLink(
       label: 'LinkedIn',
-      url: 'https://www.linkedin.com/in/mohamed-almotasim-meshal-3a712b28',
+      url: 'https://www.linkedin.com/in/mohamed-almotasim-salih-3a712b28a/',
       icon: Icons.business_center,
     ),
     SocialLink(
       label: 'Fiverr',
-      url:
-          'https://www.fiverr.com/mohamedalmotasi/create-a-simple-flutter-app-for-you',
+      url: 'https://www.fiverr.com/mohamedalmotasi',
       icon: Icons.storefront,
     ),
   ],
@@ -288,11 +287,11 @@ const serviceOfferings = [
 const proofStats = [
   ProofStat(label: 'Years building with Flutter', value: '6+'),
   ProofStat(label: 'Five-star Fiverr reviews', value: '9'),
-  ProofStat(label: 'Apps published to Google Play', value: '5'),
+  ProofStat(label: 'Client apps published to Google Play', value: '5'),
 ];
 
 /// Where "All reviews on Fiverr" leads.
-const fiverrProfileUrl = 'https://www.fiverr.com/seller/mohamedalmotasi';
+const fiverrProfileUrl = 'https://www.fiverr.com/mohamedalmotasi';
 
 // Quoted as written on Fiverr; "…" marks a cut, nothing is reworded.
 const testimonials = [

@@ -17,7 +17,7 @@ import 'package:portfolio/core/content/service_offering.dart';
 final profile = Profile(
   name: 'محمد المعتصم صالح',
   title: 'مطوّر Flutter',
-  tagline: 'تطبيقات Flutter جاهزة للنشر.',
+  tagline: 'تطبيقات Flutter للنشر.',
   shortBio:
       'مطوّر Flutter مستقل منذ 2020. أبني تطبيقات غنية بالبيانات ومتعددة '
       'الأدوار، وأستلم المشاريع غير المكتملة لأوصلها إلى النشر. '
@@ -250,7 +250,7 @@ const processSteps = [
 const proofStats = [
   ProofStat(label: 'سنوات من البناء بـ Flutter', value: '6+'),
   ProofStat(label: 'تقييمات خمس نجوم على Fiverr', value: '9'),
-  ProofStat(label: 'تطبيقات منشورة على Google Play', value: '5'),
+  ProofStat(label: 'تطبيقات عملاء منشورة على Google Play', value: '5'),
 ];
 
 const engagementModels = [

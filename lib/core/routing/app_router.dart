@@ -7,6 +7,10 @@ import 'package:portfolio/core/content/profile.dart';
 import 'package:portfolio/core/routing/app_routes.dart';
 import 'package:portfolio/core/state/profile_provider.dart';
 import 'package:portfolio/features/about/about_page.dart';
+import 'package:portfolio/features/automation/automation_home_page.dart';
+import 'package:portfolio/features/automation/automation_pages.dart';
+import 'package:portfolio/features/automation/automation_shell.dart';
+import 'package:portfolio/features/automation/experience_portal.dart';
 import 'package:portfolio/features/contact/contact_page.dart';
 import 'package:portfolio/features/landing/landing_page.dart';
 import 'package:portfolio/features/not_found/not_found_page.dart';
@@ -23,6 +27,15 @@ import 'package:portfolio/shared/layout/deferred_page.dart';
 
 /// Browser tab title: `Page — Name`, or `Name — Title` on the home page.
 String pageTitle(String path, Profile profile, List<CaseStudy> caseStudies) {
+  if (isAutomationPath(path)) {
+    final label = switch (path) {
+      AppRoutes.automation => 'Automation Lab',
+      AppRoutes.automationCaseStudies => 'Automation Case Studies',
+      AppRoutes.automationContact => 'Automation Contact',
+      _ => 'Not found',
+    };
+    return '$label — ${profile.name}';
+  }
   if (path == AppRoutes.home) return '${profile.name} — ${profile.title}';
   if (path.startsWith('${AppRoutes.work}/')) {
     final slug = path.substring(AppRoutes.work.length + 1);
@@ -85,18 +98,66 @@ GoRouter createRouter({
     // page and reach the navbar last. Focus order is set in AppShell.
     requestFocus: false,
     // errorBuilder bypasses ShellRoute, so wrap the 404 in the shell here.
-    errorBuilder: (context, state) => AppShell(
-      location: state.uri.path,
-      child: titled(
-        context,
-        state.uri.path,
-        NotFoundPage(path: state.uri.path),
-      ),
-    ),
+    // Unknown /automation/... paths get the Automation shell, the rest Flutter's.
+    errorBuilder: (context, state) => isAutomationPath(state.uri.path)
+        ? AutomationShell(
+            location: state.uri.path,
+            child: titled(
+              context,
+              state.uri.path,
+              AutomationNotFoundPage(path: state.uri.path),
+            ),
+          )
+        : AppShell(
+            location: state.uri.path,
+            portal: const AutomationPortal(),
+            child: titled(
+              context,
+              state.uri.path,
+              NotFoundPage(path: state.uri.path),
+            ),
+          ),
     routes: [
+      // The shells swap without a page animation of their own: switching
+      // experience is drawn over them (features/automation/experience_portal),
+      // and what it uncovers must already be the settled destination.
       ShellRoute(
-        builder: (context, state, child) =>
-            AppShell(location: state.uri.path, child: child),
+        pageBuilder: (context, state, child) => NoTransitionPage(
+          key: state.pageKey,
+          child: AutomationShell(location: state.uri.path, child: child),
+        ),
+        routes: [
+          route(
+            AppRoutes.automation,
+            (s) => AutomationPage(open: s.uri.queryParameters['open']),
+          ),
+          // The experiment is the Automation home page now; the old
+          // playground URL is kept for links that already point at it.
+          GoRoute(
+            path: AppRoutes.automationPlayground,
+            redirect: (_, _) => AppRoutes.automation,
+          ),
+          // Old case-study links land on the bench with the project drawer
+          // open: the archive lives there now.
+          GoRoute(
+            path: AppRoutes.automationCaseStudies,
+            redirect: (_, _) => '${AppRoutes.automation}?open=projects',
+          ),
+          route(
+            AppRoutes.automationContact,
+            (_) => const AutomationContactPage(),
+          ),
+        ],
+      ),
+      ShellRoute(
+        pageBuilder: (context, state, child) => NoTransitionPage(
+          key: state.pageKey,
+          child: AppShell(
+            location: state.uri.path,
+            portal: const AutomationPortal(),
+            child: child,
+          ),
+        ),
         routes: [
           route(AppRoutes.home, (_) => const LandingPage()),
           route(AppRoutes.work, (_) => const WorkPage()),
@@ -136,6 +197,7 @@ GoRouter createRouter({
             (AppRoutes.appDemos, AppRoutes.playground),
             (AppRoutes.architecture, AppRoutes.aboutBuilt),
             (AppRoutes.services, AppRoutes.contact),
+            (AppRoutes.flutter, AppRoutes.home),
           ])
             GoRoute(path: from, redirect: (_, _) => to),
         ],

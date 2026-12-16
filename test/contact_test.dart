@@ -104,6 +104,18 @@ void main() {
       expect(launched, isEmpty);
     });
 
+    testWidgets('starting-price guidance opens the Fiverr profile', (
+      tester,
+    ) async {
+      await pumpContact(tester);
+      await tester.tap(find.text('See Fiverr packages'));
+      await tester.pump();
+      expect(
+        launched.single,
+        Uri.parse('https://www.fiverr.com/mohamedalmotasi'),
+      );
+    });
+
     testWidgets('rejects an invalid email', (tester) async {
       await pumpContact(tester);
       await tester.enterText(

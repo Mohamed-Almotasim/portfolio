@@ -6,13 +6,14 @@ import 'package:portfolio/core/state/developer_mode_provider.dart';
 import 'package:portfolio/core/theme/app_decorations.dart';
 import 'package:portfolio/core/theme/app_spacing.dart';
 import 'package:portfolio/l10n/app_localizations.dart';
+import 'package:portfolio/shared/layout/app_page.dart';
 import 'package:portfolio/shared/layout/inspectable.dart';
 import 'package:portfolio/shared/widgets/brand_logo.dart';
 import 'package:portfolio/shared/widgets/language_toggle.dart';
 import 'package:portfolio/shared/widgets/theme_toggle_button.dart';
 
 /// The title block: a plain paper strip with a full-ink bottom rule, mono
-/// links, the Inspect toggle and one action. Collapses to a drawer below
+/// links, three small keys and one strong action. Collapses to a drawer below
 /// the tablet breakpoint. No blur, no glass (docs/DESIGN.md §8).
 class AppNavbar extends StatelessWidget {
   const AppNavbar({
@@ -75,7 +76,10 @@ class AppNavbar extends StatelessWidget {
                       label: l10n.home,
                       excludeSemantics: true,
                       child: InkWell(
-                        onTap: () => context.go(AppRoutes.home),
+                        onTap: () {
+                          AppPage.scrollToTop();
+                          context.go(AppRoutes.home);
+                        },
                         // 48px hit area even when only the monogram shows.
                         child: ConstrainedBox(
                           constraints: const BoxConstraints(
@@ -95,7 +99,7 @@ class AppNavbar extends StatelessWidget {
                   if (isDesktop) ...[
                     const SizedBox(width: AppSpacing.s24),
                     Expanded(
-                      // scaleDown only matters at 1024–1100 with 7 links.
+                      // scaleDown only matters at 1024–1100.
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         alignment: AlignmentDirectional.centerEnd,
@@ -105,44 +109,31 @@ class AppNavbar extends StatelessWidget {
                               _NavLink(
                                 label: d.localizedLabel(l10n),
                                 isActive: location == d.path,
-                                onPressed: () => context.go(d.path),
+                                onPressed: () {
+                                  AppPage.scrollToTop();
+                                  context.go(d.path);
+                                },
                               ),
                             const SizedBox(width: AppSpacing.s16),
+                            // Three small keys: language, theme, Inspect.
                             const LanguageToggle(),
                             const ThemeToggleButton(),
                             const InspectToggle(),
-                            const SizedBox(width: AppSpacing.s12),
-                            FilledButton(
-                              onPressed: () => context.go(AppRoutes.contact),
-                              style: FilledButton.styleFrom(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: AppSpacing.s16,
-                                ),
-                                minimumSize: const Size(48, 48),
-                              ),
-                              child: Text(l10n.startProject),
-                            ),
+                            const SizedBox(width: AppSpacing.s16),
+                            _HireButton(label: l10n.startProject),
                           ],
                         ),
                       ),
                     ),
                   ] else ...[
                     const Spacer(),
-                    // Compact: theme and Inspect live in the drawer only.
-                    if (isCompact)
-                      FilledButton(
-                        onPressed: () => context.go(AppRoutes.contact),
-                        style: FilledButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: AppSpacing.s16,
-                          ),
-                        ),
-                        child: Text(l10n.hireMe, maxLines: 1),
-                      )
-                    else ...[
-                      const LanguageToggle(),
+                    // Tablets: theme here; language and Inspect live in the
+                    // drawer. Phones: all three in the drawer.
+                    if (!isCompact) ...[
                       const ThemeToggleButton(),
+                      const SizedBox(width: AppSpacing.s8),
                     ],
+                    _HireButton(label: l10n.hireMe, compact: true),
                     const SizedBox(width: AppSpacing.s4),
                     IconButton(
                       tooltip: l10n.openMenu,
@@ -160,8 +151,40 @@ class AppNavbar extends StatelessWidget {
   }
 }
 
-/// Turns Inspector mode (developer mode) on and off. Labelled, so its state
-/// reads without an icon legend.
+/// The one strong action in the bar: start a project.
+class _HireButton extends StatelessWidget {
+  const _HireButton({required this.label, this.compact = false});
+
+  final String label;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) => FilledButton(
+    onPressed: () {
+      AppPage.scrollToTop();
+      context.go(AppRoutes.contact);
+    },
+    style: FilledButton.styleFrom(
+      padding: EdgeInsets.symmetric(
+        horizontal: compact ? AppSpacing.s16 : AppSpacing.s24,
+      ),
+      minimumSize: const Size(48, 48),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(label, maxLines: 1),
+        if (!compact) ...[
+          const SizedBox(width: AppSpacing.s8),
+          const Icon(Icons.arrow_forward, size: 18),
+        ],
+      ],
+    ),
+  );
+}
+
+/// Turns Inspector mode (developer mode) on and off: a magnifier key that
+/// stays filled while Inspector mode is on.
 class InspectToggle extends ConsumerWidget {
   const InspectToggle({super.key});
 
@@ -173,20 +196,17 @@ class InspectToggle extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     return Semantics(
       toggled: on,
-      child: TextButton(
+      label: l10n.inspect,
+      child: IconButton(
+        tooltip: on ? l10n.inspectTooltipOn : l10n.inspectTooltipOff,
+        isSelected: on,
         onPressed: () => ref.read(developerModeProvider.notifier).toggle(),
-        style: TextButton.styleFrom(
-          foregroundColor: on ? deco.accentText : scheme.onSurface,
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12),
+        style: IconButton.styleFrom(
+          foregroundColor: scheme.onSurface,
+          backgroundColor: on ? deco.accent.withValues(alpha: 0.16) : null,
         ),
-        child: Tooltip(
-          message: on ? l10n.inspectTooltipOn : l10n.inspectTooltipOff,
-          // Mono, with the state spelled out: no icon legend needed.
-          child: Text(
-            on ? l10n.inspectOn : l10n.inspectOff,
-            style: Theme.of(context).textTheme.labelMedium,
-          ),
-        ),
+        icon: const Icon(Icons.search),
+        selectedIcon: Icon(Icons.search, color: deco.accentText),
       ),
     );
   }

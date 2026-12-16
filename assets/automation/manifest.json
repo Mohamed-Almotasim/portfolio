@@ -1,0 +1,1939 @@
+{
+  "about": "Automation Lab art, extracted by docs/tools/extract_automation_assets.py. Sizes are informational; render size is decided in Flutter.",
+  "sheets": {
+    "1.png": {
+      "path": "assets/automation/source/1.png",
+      "subject": "Vehicles and delivery characters",
+      "background": "Opaque RGB. Fake checkerboard baked in (neutral ~222/~253 greys, ~12px squares) plus faint ghost strokes. Not transparent.",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    "2.png": {
+      "path": "assets/automation/source/2.png",
+      "subject": "Delivery town environment, buildings and scenery",
+      "background": "Genuine RGBA alpha. RGB under alpha 0 is black; low-alpha edge pixels carry saturated colour (invisible once composited).",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "3.png": {
+      "path": "assets/automation/source/3.png",
+      "subject": "Workflow stations and logistics props",
+      "background": "Genuine RGBA alpha. Junk dark gradient RGB under alpha 0; faint coloured glow at alpha 1-15 around objects.",
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    "4.png": {
+      "path": "assets/automation/source/4.png",
+      "subject": "Laboratory workbench props and interface objects",
+      "background": "Opaque white (sRGB). Soft grey drop shadows and a warm lamp glow baked into the white.",
+      "size": [
+        1376,
+        768
+      ]
+    }
+  },
+  "assets": [
+    {
+      "id": "van_manual",
+      "path": "assets/automation/vehicles/van_manual.png",
+      "category": "vehicles",
+      "source": "assets/automation/source/1.png",
+      "crop": {
+        "x": 61,
+        "y": 32,
+        "width": 532,
+        "height": 294
+      },
+      "source_size": [
+        1774,
+        887
+      ],
+      "size": [
+        532,
+        294
+      ],
+      "transparent": true,
+      "method": "mask from colour/darkness over fake checkerboard; contact shadows rebuilt as soft alpha",
+      "limitations": null,
+      "usage": "Manual-flow delivery van, side view (amber)."
+    },
+    {
+      "id": "van_automated",
+      "path": "assets/automation/vehicles/van_automated.png",
+      "category": "vehicles",
+      "source": "assets/automation/source/1.png",
+      "crop": {
+        "x": 591,
+        "y": 25,
+        "width": 535,
+        "height": 302
+      },
+      "source_size": [
+        1774,
+        887
+      ],
+      "size": [
+        535,
+        302
+      ],
+      "transparent": true,
+      "method": "mask from colour/darkness over fake checkerboard; contact shadows rebuilt as soft alpha",
+      "limitations": null,
+      "usage": "Automated-flow delivery van, side view (blue)."
+    },
+    {
+      "id": "van_manual_compact",
+      "path": "assets/automation/vehicles/van_manual_compact.png",
+      "category": "vehicles",
+      "source": "assets/automation/source/1.png",
+      "crop": {
+        "x": 1149,
+        "y": 89,
+        "width": 304,
+        "height": 177
+      },
+      "source_size": [
+        1774,
+        887
+      ],
+      "size": [
+        304,
+        177
+      ],
+      "transparent": true,
+      "method": "mask from colour/darkness over fake checkerboard; contact shadows rebuilt as soft alpha",
+      "limitations": null,
+      "usage": "Shorter manual van, side view; distant/small placements."
+    },
+    {
+      "id": "van_automated_compact",
+      "path": "assets/automation/vehicles/van_automated_compact.png",
+      "category": "vehicles",
+      "source": "assets/automation/source/1.png",
+      "crop": {
+        "x": 1471,
+        "y": 96,
+        "width": 281,
+        "height": 170
+      },
+      "source_size": [
+        1774,
+        887
+      ],
+      "size": [
+        281,
+        170
+      ],
+      "transparent": true,
+      "method": "mask from colour/darkness over fake checkerboard; contact shadows rebuilt as soft alpha",
+      "limitations": null,
+      "usage": "Shorter automated van, side view."
+    },
+    {
+      "id": "van_manual_moving",
+      "path": "assets/automation/vehicles/van_manual_moving.png",
+      "category": "vehicles",
+      "source": "assets/automation/source/1.png",
+      "crop": {
+        "x": 16,
+        "y": 350,
+        "width": 394,
+        "height": 172
+      },
+      "source_size": [
+        1774,
+        887
+      ],
+      "size": [
+        394,
+        172
+      ],
+      "transparent": true,
+      "method": "mask from colour/darkness over fake checkerboard; contact shadows rebuilt as soft alpha",
+      "limitations": "Speed lines and dust were semi-transparent over the fake checkerboard: they are kept as opaque-ish streaks with some grey speckle. Prefer van_manual + Flutter-drawn motion, or regenerate on true alpha.",
+      "usage": "Manual van with speed lines and dust (driving)."
+    },
+    {
+      "id": "van_automated_moving",
+      "path": "assets/automation/vehicles/van_automated_moving.png",
+      "category": "vehicles",
+      "source": "assets/automation/source/1.png",
+      "crop": {
+        "x": 432,
+        "y": 351,
+        "width": 378,
+        "height": 170
+      },
+      "source_size": [
+        1774,
+        887
+      ],
+      "size": [
+        378,
+        170
+      ],
+      "transparent": true,
+      "method": "mask from colour/darkness over fake checkerboard; contact shadows rebuilt as soft alpha",
+      "limitations": "Same as van_manual_moving: blur/dust effects could not be separated cleanly from the checkerboard.",
+      "usage": "Automated van with speed lines and dust (driving)."
+    },
+    {
+      "id": "van_manual_braking",
+      "path": "assets/automation/vehicles/van_manual_braking.png",
+      "category": "vehicles",
+      "source": "assets/automation/source/1.png",
+      "crop": {
+        "x": 825,
+        "y": 360,
+        "width": 278,
+        "height": 160
+      },
+      "source_size": [
+        1774,
+        887
+      ],
+      "size": [
+        278,
+        160
+      ],
+      "transparent": true,
+      "method": "mask from colour/darkness over fake checkerboard; contact shadows rebuilt as soft alpha",
+      "limitations": "Dust puff at the rear keeps some checker speckle.",
+      "usage": "Manual van braking, with alert marks and dust puff."
+    },
+    {
+      "id": "van_automated_braking",
+      "path": "assets/automation/vehicles/van_automated_braking.png",
+      "category": "vehicles",
+      "source": "assets/automation/source/1.png",
+      "crop": {
+        "x": 1103,
+        "y": 360,
+        "width": 292,
+        "height": 157
+      },
+      "source_size": [
+        1774,
+        887
+      ],
+      "size": [
+        292,
+        157
+      ],
+      "transparent": true,
+      "method": "mask from colour/darkness over fake checkerboard; contact shadows rebuilt as soft alpha",
+      "limitations": "Dust puff at the rear keeps some checker speckle.",
+      "usage": "Automated van braking, with alert marks and dust puff."
+    },
+    {
+      "id": "van_manual_front",
+      "path": "assets/automation/vehicles/van_manual_front.png",
+      "category": "vehicles",
+      "source": "assets/automation/source/1.png",
+      "crop": {
+        "x": 1416,
+        "y": 334,
+        "width": 167,
+        "height": 191
+      },
+      "source_size": [
+        1774,
+        887
+      ],
+      "size": [
+        167,
+        191
+      ],
+      "transparent": true,
+      "method": "mask from colour/darkness over fake checkerboard; contact shadows rebuilt as soft alpha",
+      "limitations": null,
+      "usage": "Manual van, front view (headlights on)."
+    },
+    {
+      "id": "van_manual_rear",
+      "path": "assets/automation/vehicles/van_manual_rear.png",
+      "category": "vehicles",
+      "source": "assets/automation/source/1.png",
+      "crop": {
+        "x": 1584,
+        "y": 340,
+        "width": 165,
+        "height": 182
+      },
+      "source_size": [
+        1774,
+        887
+      ],
+      "size": [
+        165,
+        182
+      ],
+      "transparent": true,
+      "method": "mask from colour/darkness over fake checkerboard; contact shadows rebuilt as soft alpha",
+      "limitations": null,
+      "usage": "Manual van, rear view (tail lights on)."
+    },
+    {
+      "id": "worker_manual",
+      "path": "assets/automation/characters/worker_manual.png",
+      "category": "characters",
+      "source": "assets/automation/source/1.png",
+      "crop": {
+        "x": 37,
+        "y": 534,
+        "width": 159,
+        "height": 314
+      },
+      "source_size": [
+        1774,
+        887
+      ],
+      "size": [
+        159,
+        314
+      ],
+      "transparent": true,
+      "method": "mask from colour/darkness over fake checkerboard; contact shadows rebuilt as soft alpha",
+      "limitations": null,
+      "usage": "Courier with clipboard (manual flow)."
+    },
+    {
+      "id": "worker_automated",
+      "path": "assets/automation/characters/worker_automated.png",
+      "category": "characters",
+      "source": "assets/automation/source/1.png",
+      "crop": {
+        "x": 210,
+        "y": 538,
+        "width": 151,
+        "height": 309
+      },
+      "source_size": [
+        1774,
+        887
+      ],
+      "size": [
+        151,
+        309
+      ],
+      "transparent": true,
+      "method": "mask from colour/darkness over fake checkerboard; contact shadows rebuilt as soft alpha",
+      "limitations": null,
+      "usage": "Courier with tablet (automated flow)."
+    },
+    {
+      "id": "box_large",
+      "path": "assets/automation/logistics/box_large.png",
+      "category": "logistics",
+      "source": "assets/automation/source/1.png",
+      "crop": {
+        "x": 407,
+        "y": 580,
+        "width": 177,
+        "height": 179
+      },
+      "source_size": [
+        1774,
+        887
+      ],
+      "size": [
+        177,
+        179
+      ],
+      "transparent": true,
+      "method": "mask from colour/darkness over fake checkerboard; contact shadows rebuilt as soft alpha",
+      "limitations": null,
+      "usage": "Large cardboard parcel."
+    },
+    {
+      "id": "box_medium",
+      "path": "assets/automation/logistics/box_medium.png",
+      "category": "logistics",
+      "source": "assets/automation/source/1.png",
+      "crop": {
+        "x": 584,
+        "y": 616,
+        "width": 146,
+        "height": 140
+      },
+      "source_size": [
+        1774,
+        887
+      ],
+      "size": [
+        146,
+        140
+      ],
+      "transparent": true,
+      "method": "mask from colour/darkness over fake checkerboard; contact shadows rebuilt as soft alpha",
+      "limitations": null,
+      "usage": "Medium cardboard parcel."
+    },
+    {
+      "id": "box_small",
+      "path": "assets/automation/logistics/box_small.png",
+      "category": "logistics",
+      "source": "assets/automation/source/1.png",
+      "crop": {
+        "x": 732,
+        "y": 634,
+        "width": 127,
+        "height": 120
+      },
+      "source_size": [
+        1774,
+        887
+      ],
+      "size": [
+        127,
+        120
+      ],
+      "transparent": true,
+      "method": "mask from colour/darkness over fake checkerboard; contact shadows rebuilt as soft alpha",
+      "limitations": null,
+      "usage": "Small cardboard parcel."
+    },
+    {
+      "id": "box_square",
+      "path": "assets/automation/logistics/box_square.png",
+      "category": "logistics",
+      "source": "assets/automation/source/1.png",
+      "crop": {
+        "x": 910,
+        "y": 698,
+        "width": 162,
+        "height": 139
+      },
+      "source_size": [
+        1774,
+        887
+      ],
+      "size": [
+        162,
+        139
+      ],
+      "transparent": true,
+      "method": "mask from colour/darkness over fake checkerboard; contact shadows rebuilt as soft alpha",
+      "limitations": null,
+      "usage": "Square cardboard parcel, front-on."
+    },
+    {
+      "id": "parcel_mailer",
+      "path": "assets/automation/logistics/parcel_mailer.png",
+      "category": "logistics",
+      "source": "assets/automation/source/1.png",
+      "crop": {
+        "x": 650,
+        "y": 756,
+        "width": 199,
+        "height": 103
+      },
+      "source_size": [
+        1774,
+        887
+      ],
+      "size": [
+        199,
+        103
+      ],
+      "transparent": true,
+      "method": "mask from colour/darkness over fake checkerboard; contact shadows rebuilt as soft alpha",
+      "limitations": null,
+      "usage": "Padded yellow mailer envelope."
+    },
+    {
+      "id": "hand_truck_loaded",
+      "path": "assets/automation/logistics/hand_truck_loaded.png",
+      "category": "logistics",
+      "source": "assets/automation/source/1.png",
+      "crop": {
+        "x": 1114,
+        "y": 617,
+        "width": 219,
+        "height": 230
+      },
+      "source_size": [
+        1774,
+        887
+      ],
+      "size": [
+        219,
+        230
+      ],
+      "transparent": true,
+      "method": "mask from colour/darkness over fake checkerboard; contact shadows rebuilt as soft alpha",
+      "limitations": null,
+      "usage": "Yellow hand truck with a parcel."
+    },
+    {
+      "id": "pallet_loaded",
+      "path": "assets/automation/logistics/pallet_loaded.png",
+      "category": "logistics",
+      "source": "assets/automation/source/1.png",
+      "crop": {
+        "x": 1305,
+        "y": 618,
+        "width": 230,
+        "height": 191
+      },
+      "source_size": [
+        1774,
+        887
+      ],
+      "size": [
+        230,
+        191
+      ],
+      "transparent": true,
+      "method": "mask from colour/darkness over fake checkerboard; contact shadows rebuilt as soft alpha",
+      "limitations": null,
+      "usage": "Wooden pallet stacked with parcels."
+    },
+    {
+      "id": "beacon_amber",
+      "path": "assets/automation/accessories/beacon_amber.png",
+      "category": "accessories",
+      "source": "assets/automation/source/1.png",
+      "crop": {
+        "x": 924,
+        "y": 596,
+        "width": 98,
+        "height": 92
+      },
+      "source_size": [
+        1774,
+        887
+      ],
+      "size": [
+        98,
+        92
+      ],
+      "transparent": true,
+      "method": "mask from colour/darkness over fake checkerboard; contact shadows rebuilt as soft alpha",
+      "limitations": "Touched the blue beacon through a shared shadow; split by a straight cut.",
+      "usage": "Amber rotating beacon (manual / warning state)."
+    },
+    {
+      "id": "beacon_blue",
+      "path": "assets/automation/accessories/beacon_blue.png",
+      "category": "accessories",
+      "source": "assets/automation/source/1.png",
+      "crop": {
+        "x": 1002,
+        "y": 596,
+        "width": 117,
+        "height": 92
+      },
+      "source_size": [
+        1774,
+        887
+      ],
+      "size": [
+        117,
+        92
+      ],
+      "transparent": true,
+      "method": "mask from colour/darkness over fake checkerboard; contact shadows rebuilt as soft alpha",
+      "limitations": "Touched the amber beacon through a shared shadow; split by a straight cut.",
+      "usage": "Blue rotating beacon (automated state)."
+    },
+    {
+      "id": "signal_icon",
+      "path": "assets/automation/accessories/signal_icon.png",
+      "category": "accessories",
+      "source": "assets/automation/source/1.png",
+      "crop": {
+        "x": 1141,
+        "y": 614,
+        "width": 58,
+        "height": 68
+      },
+      "source_size": [
+        1774,
+        887
+      ],
+      "size": [
+        58,
+        68
+      ],
+      "transparent": true,
+      "method": "mask from colour/darkness over fake checkerboard; contact shadows rebuilt as soft alpha",
+      "limitations": "Tiny (about 50px); best redrawn as an icon if used large.",
+      "usage": "Small wireless-signal glyph (sits above the hand truck on the sheet)."
+    },
+    {
+      "id": "traffic_cone",
+      "path": "assets/automation/accessories/traffic_cone.png",
+      "category": "accessories",
+      "source": "assets/automation/source/1.png",
+      "crop": {
+        "x": 1523,
+        "y": 641,
+        "width": 123,
+        "height": 167
+      },
+      "source_size": [
+        1774,
+        887
+      ],
+      "size": [
+        123,
+        167
+      ],
+      "transparent": true,
+      "method": "mask from colour/darkness over fake checkerboard; contact shadows rebuilt as soft alpha",
+      "limitations": null,
+      "usage": "Traffic cone."
+    },
+    {
+      "id": "finish_flag",
+      "path": "assets/automation/accessories/finish_flag.png",
+      "category": "accessories",
+      "source": "assets/automation/source/1.png",
+      "crop": {
+        "x": 1626,
+        "y": 604,
+        "width": 123,
+        "height": 205
+      },
+      "source_size": [
+        1774,
+        887
+      ],
+      "size": [
+        123,
+        205
+      ],
+      "transparent": true,
+      "method": "mask from colour/darkness over fake checkerboard; contact shadows rebuilt as soft alpha",
+      "limitations": null,
+      "usage": "Chequered finish flag on a pole."
+    },
+    {
+      "id": "warehouse",
+      "path": "assets/automation/buildings/warehouse.png",
+      "category": "buildings",
+      "source": "assets/automation/source/2.png",
+      "crop": {
+        "x": 7,
+        "y": 19,
+        "width": 872,
+        "height": 374
+      },
+      "source_size": [
+        1672,
+        941
+      ],
+      "size": [
+        872,
+        374
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Distribution warehouse with loading bay and forklift (route start)."
+    },
+    {
+      "id": "customer_house",
+      "path": "assets/automation/buildings/customer_house.png",
+      "category": "buildings",
+      "source": "assets/automation/source/2.png",
+      "crop": {
+        "x": 870,
+        "y": 30,
+        "width": 516,
+        "height": 370
+      },
+      "source_size": [
+        1672,
+        941
+      ],
+      "size": [
+        516,
+        370
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": "Tree and mailbox are part of the same diorama base and cannot be separated.",
+      "usage": "Customer house with garden, tree and mailbox (route end)."
+    },
+    {
+      "id": "gatehouse",
+      "path": "assets/automation/buildings/gatehouse.png",
+      "category": "buildings",
+      "source": "assets/automation/source/2.png",
+      "crop": {
+        "x": 1382,
+        "y": 140,
+        "width": 276,
+        "height": 235
+      },
+      "source_size": [
+        1672,
+        941
+      ],
+      "size": [
+        276,
+        235
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Gatehouse with beacon and lifting barrier."
+    },
+    {
+      "id": "checkpoint_booth",
+      "path": "assets/automation/buildings/checkpoint_booth.png",
+      "category": "buildings",
+      "source": "assets/automation/source/2.png",
+      "crop": {
+        "x": 0,
+        "y": 422,
+        "width": 318,
+        "height": 220
+      },
+      "source_size": [
+        1672,
+        941
+      ],
+      "size": [
+        318,
+        220
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Town checkpoint booth with card reader and barrier (payment stop)."
+    },
+    {
+      "id": "approval_office",
+      "path": "assets/automation/buildings/approval_office.png",
+      "category": "buildings",
+      "source": "assets/automation/source/2.png",
+      "crop": {
+        "x": 302,
+        "y": 422,
+        "width": 239,
+        "height": 223
+      },
+      "source_size": [
+        1672,
+        941
+      ],
+      "size": [
+        239,
+        223
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Town booth with a person sign (approval stop)."
+    },
+    {
+      "id": "post_kiosk",
+      "path": "assets/automation/buildings/post_kiosk.png",
+      "category": "buildings",
+      "source": "assets/automation/source/2.png",
+      "crop": {
+        "x": 552,
+        "y": 411,
+        "width": 264,
+        "height": 242
+      },
+      "source_size": [
+        1672,
+        941
+      ],
+      "size": [
+        264,
+        242
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Town post kiosk with envelope sign and parcel counter (courier stop)."
+    },
+    {
+      "id": "mailbox_post",
+      "path": "assets/automation/scenery/mailbox_post.png",
+      "category": "scenery",
+      "source": "assets/automation/source/2.png",
+      "crop": {
+        "x": 820,
+        "y": 477,
+        "width": 121,
+        "height": 166
+      },
+      "source_size": [
+        1672,
+        941
+      ],
+      "size": [
+        121,
+        166
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Red post mailbox on a grass tile."
+    },
+    {
+      "id": "street_lamp",
+      "path": "assets/automation/scenery/street_lamp.png",
+      "category": "scenery",
+      "source": "assets/automation/source/2.png",
+      "crop": {
+        "x": 944,
+        "y": 398,
+        "width": 136,
+        "height": 244
+      },
+      "source_size": [
+        1672,
+        941
+      ],
+      "size": [
+        136,
+        244
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Street lamp (lit) on a grass tile."
+    },
+    {
+      "id": "bench",
+      "path": "assets/automation/scenery/bench.png",
+      "category": "scenery",
+      "source": "assets/automation/source/2.png",
+      "crop": {
+        "x": 1058,
+        "y": 513,
+        "width": 205,
+        "height": 141
+      },
+      "source_size": [
+        1672,
+        941
+      ],
+      "size": [
+        205,
+        141
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Park bench on a paved tile."
+    },
+    {
+      "id": "hedge",
+      "path": "assets/automation/scenery/hedge.png",
+      "category": "scenery",
+      "source": "assets/automation/source/2.png",
+      "crop": {
+        "x": 1260,
+        "y": 528,
+        "width": 225,
+        "height": 131
+      },
+      "source_size": [
+        1672,
+        941
+      ],
+      "size": [
+        225,
+        131
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Box hedge on a kerb."
+    },
+    {
+      "id": "tree_large",
+      "path": "assets/automation/scenery/tree_large.png",
+      "category": "scenery",
+      "source": "assets/automation/source/2.png",
+      "crop": {
+        "x": 1443,
+        "y": 397,
+        "width": 228,
+        "height": 287
+      },
+      "source_size": [
+        1672,
+        941
+      ],
+      "size": [
+        228,
+        287
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Large round tree on a grass tile."
+    },
+    {
+      "id": "tree_pine",
+      "path": "assets/automation/scenery/tree_pine.png",
+      "category": "scenery",
+      "source": "assets/automation/source/2.png",
+      "crop": {
+        "x": 16,
+        "y": 639,
+        "width": 181,
+        "height": 280
+      },
+      "source_size": [
+        1672,
+        941
+      ],
+      "size": [
+        181,
+        280
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Pine tree on a grass tile."
+    },
+    {
+      "id": "tree_round",
+      "path": "assets/automation/scenery/tree_round.png",
+      "category": "scenery",
+      "source": "assets/automation/source/2.png",
+      "crop": {
+        "x": 202,
+        "y": 655,
+        "width": 211,
+        "height": 263
+      },
+      "source_size": [
+        1672,
+        941
+      ],
+      "size": [
+        211,
+        263
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Round tree on a grass tile."
+    },
+    {
+      "id": "pallet_stack",
+      "path": "assets/automation/logistics/pallet_stack.png",
+      "category": "logistics",
+      "source": "assets/automation/source/2.png",
+      "crop": {
+        "x": 404,
+        "y": 738,
+        "width": 200,
+        "height": 169
+      },
+      "source_size": [
+        1672,
+        941
+      ],
+      "size": [
+        200,
+        169
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Stack of empty pallets."
+    },
+    {
+      "id": "crate_wooden",
+      "path": "assets/automation/logistics/crate_wooden.png",
+      "category": "logistics",
+      "source": "assets/automation/source/2.png",
+      "crop": {
+        "x": 599,
+        "y": 758,
+        "width": 193,
+        "height": 151
+      },
+      "source_size": [
+        1672,
+        941
+      ],
+      "size": [
+        193,
+        151
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Wooden shipping crate."
+    },
+    {
+      "id": "wire_cage",
+      "path": "assets/automation/logistics/wire_cage.png",
+      "category": "logistics",
+      "source": "assets/automation/source/2.png",
+      "crop": {
+        "x": 791,
+        "y": 749,
+        "width": 185,
+        "height": 152
+      },
+      "source_size": [
+        1672,
+        941
+      ],
+      "size": [
+        185,
+        152
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Wire mesh cage with parcels."
+    },
+    {
+      "id": "hand_truck_town",
+      "path": "assets/automation/logistics/hand_truck_town.png",
+      "category": "logistics",
+      "source": "assets/automation/source/2.png",
+      "crop": {
+        "x": 968,
+        "y": 716,
+        "width": 178,
+        "height": 188
+      },
+      "source_size": [
+        1672,
+        941
+      ],
+      "size": [
+        178,
+        188
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Blue hand truck with a parcel, on a ground tile."
+    },
+    {
+      "id": "road_barricade",
+      "path": "assets/automation/scenery/road_barricade.png",
+      "category": "scenery",
+      "source": "assets/automation/source/2.png",
+      "crop": {
+        "x": 1151,
+        "y": 735,
+        "width": 256,
+        "height": 174
+      },
+      "source_size": [
+        1672,
+        941
+      ],
+      "size": [
+        256,
+        174
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Road barricade with two warning lights."
+    },
+    {
+      "id": "traffic_cone_town",
+      "path": "assets/automation/scenery/traffic_cone_town.png",
+      "category": "scenery",
+      "source": "assets/automation/source/2.png",
+      "crop": {
+        "x": 1414,
+        "y": 752,
+        "width": 127,
+        "height": 152
+      },
+      "source_size": [
+        1672,
+        941
+      ],
+      "size": [
+        127,
+        152
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Traffic cone (town style)."
+    },
+    {
+      "id": "signpost",
+      "path": "assets/automation/scenery/signpost.png",
+      "category": "scenery",
+      "source": "assets/automation/source/2.png",
+      "crop": {
+        "x": 1539,
+        "y": 705,
+        "width": 111,
+        "height": 198
+      },
+      "source_size": [
+        1672,
+        941
+      ],
+      "size": [
+        111,
+        198
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Direction signpost."
+    },
+    {
+      "id": "order_kiosk",
+      "path": "assets/automation/stations/order_kiosk.png",
+      "category": "stations",
+      "source": "assets/automation/source/3.png",
+      "crop": {
+        "x": 10,
+        "y": 47,
+        "width": 279,
+        "height": 457
+      },
+      "source_size": [
+        1536,
+        1024
+      ],
+      "size": [
+        279,
+        457
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Order kiosk with cart screen and beacon (step 1: order)."
+    },
+    {
+      "id": "payment_barrier",
+      "path": "assets/automation/stations/payment_barrier.png",
+      "category": "stations",
+      "source": "assets/automation/source/3.png",
+      "crop": {
+        "x": 280,
+        "y": 172,
+        "width": 365,
+        "height": 329
+      },
+      "source_size": [
+        1536,
+        1024
+      ],
+      "size": [
+        365,
+        329
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Payment barrier pillar with card reader, arm closed (step 2: payment)."
+    },
+    {
+      "id": "approval_booth",
+      "path": "assets/automation/stations/approval_booth.png",
+      "category": "stations",
+      "source": "assets/automation/source/3.png",
+      "crop": {
+        "x": 621,
+        "y": 42,
+        "width": 313,
+        "height": 468
+      },
+      "source_size": [
+        1536,
+        1024
+      ],
+      "size": [
+        313,
+        468
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Approval booth with operator and check mark (step 3: approval)."
+    },
+    {
+      "id": "courier_station",
+      "path": "assets/automation/stations/courier_station.png",
+      "category": "stations",
+      "source": "assets/automation/source/3.png",
+      "crop": {
+        "x": 942,
+        "y": 99,
+        "width": 306,
+        "height": 421
+      },
+      "source_size": [
+        1536,
+        1024
+      ],
+      "size": [
+        306,
+        421
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Courier dispatch station with truck screen (step 4: courier)."
+    },
+    {
+      "id": "delivery_mailbox",
+      "path": "assets/automation/stations/delivery_mailbox.png",
+      "category": "stations",
+      "source": "assets/automation/source/3.png",
+      "crop": {
+        "x": 1244,
+        "y": 131,
+        "width": 278,
+        "height": 394
+      },
+      "source_size": [
+        1536,
+        1024
+      ],
+      "size": [
+        278,
+        394
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Mailbox on a garden tile (step 5: delivered)."
+    },
+    {
+      "id": "status_plate_order",
+      "path": "assets/automation/stations/status_plate_order.png",
+      "category": "stations",
+      "source": "assets/automation/source/3.png",
+      "crop": {
+        "x": 38,
+        "y": 531,
+        "width": 181,
+        "height": 105
+      },
+      "source_size": [
+        1536,
+        1024
+      ],
+      "size": [
+        181,
+        105
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Status plate: cart icon, yellow indicator."
+    },
+    {
+      "id": "status_plate_approved",
+      "path": "assets/automation/stations/status_plate_approved.png",
+      "category": "stations",
+      "source": "assets/automation/source/3.png",
+      "crop": {
+        "x": 39,
+        "y": 613,
+        "width": 181,
+        "height": 102
+      },
+      "source_size": [
+        1536,
+        1024
+      ],
+      "size": [
+        181,
+        102
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Status plate: check mark, green indicator."
+    },
+    {
+      "id": "status_plate_approval",
+      "path": "assets/automation/stations/status_plate_approval.png",
+      "category": "stations",
+      "source": "assets/automation/source/3.png",
+      "crop": {
+        "x": 39,
+        "y": 691,
+        "width": 181,
+        "height": 103
+      },
+      "source_size": [
+        1536,
+        1024
+      ],
+      "size": [
+        181,
+        103
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Status plate: person icon, purple indicator."
+    },
+    {
+      "id": "status_plate_courier",
+      "path": "assets/automation/stations/status_plate_courier.png",
+      "category": "stations",
+      "source": "assets/automation/source/3.png",
+      "crop": {
+        "x": 39,
+        "y": 767,
+        "width": 181,
+        "height": 104
+      },
+      "source_size": [
+        1536,
+        1024
+      ],
+      "size": [
+        181,
+        104
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Status plate: truck icon, blue indicator."
+    },
+    {
+      "id": "status_plate_delivered",
+      "path": "assets/automation/stations/status_plate_delivered.png",
+      "category": "stations",
+      "source": "assets/automation/source/3.png",
+      "crop": {
+        "x": 40,
+        "y": 841,
+        "width": 180,
+        "height": 108
+      },
+      "source_size": [
+        1536,
+        1024
+      ],
+      "size": [
+        180,
+        108
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Status plate: envelope icon, amber indicator."
+    },
+    {
+      "id": "barrier_arm_closed",
+      "path": "assets/automation/stations/barrier_arm_closed.png",
+      "category": "stations",
+      "source": "assets/automation/source/3.png",
+      "crop": {
+        "x": 241,
+        "y": 551,
+        "width": 469,
+        "height": 142
+      },
+      "source_size": [
+        1536,
+        1024
+      ],
+      "size": [
+        469,
+        142
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Barrier arm on its post, closed (horizontal)."
+    },
+    {
+      "id": "barrier_arm_open",
+      "path": "assets/automation/stations/barrier_arm_open.png",
+      "category": "stations",
+      "source": "assets/automation/source/3.png",
+      "crop": {
+        "x": 243,
+        "y": 682,
+        "width": 388,
+        "height": 239
+      },
+      "source_size": [
+        1536,
+        1024
+      ],
+      "size": [
+        388,
+        239
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Barrier arm on its post, raised."
+    },
+    {
+      "id": "payment_pillar",
+      "path": "assets/automation/stations/payment_pillar.png",
+      "category": "stations",
+      "source": "assets/automation/source/3.png",
+      "crop": {
+        "x": 671,
+        "y": 569,
+        "width": 187,
+        "height": 363
+      },
+      "source_size": [
+        1536,
+        1024
+      ],
+      "size": [
+        187,
+        363
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Payment pillar with amber light, no arm (pairs with barrier_arm_*)."
+    },
+    {
+      "id": "crate_labeled",
+      "path": "assets/automation/logistics/crate_labeled.png",
+      "category": "logistics",
+      "source": "assets/automation/source/3.png",
+      "crop": {
+        "x": 869,
+        "y": 569,
+        "width": 205,
+        "height": 174
+      },
+      "source_size": [
+        1536,
+        1024
+      ],
+      "size": [
+        205,
+        174
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Wooden crate with label."
+    },
+    {
+      "id": "parcel_small",
+      "path": "assets/automation/logistics/parcel_small.png",
+      "category": "logistics",
+      "source": "assets/automation/source/3.png",
+      "crop": {
+        "x": 889,
+        "y": 734,
+        "width": 135,
+        "height": 99
+      },
+      "source_size": [
+        1536,
+        1024
+      ],
+      "size": [
+        135,
+        99
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Small cardboard parcel."
+    },
+    {
+      "id": "pallet",
+      "path": "assets/automation/logistics/pallet.png",
+      "category": "logistics",
+      "source": "assets/automation/source/3.png",
+      "crop": {
+        "x": 859,
+        "y": 820,
+        "width": 228,
+        "height": 113
+      },
+      "source_size": [
+        1536,
+        1024
+      ],
+      "size": [
+        228,
+        113
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Empty wooden pallet."
+    },
+    {
+      "id": "roll_cage",
+      "path": "assets/automation/logistics/roll_cage.png",
+      "category": "logistics",
+      "source": "assets/automation/source/3.png",
+      "crop": {
+        "x": 1108,
+        "y": 575,
+        "width": 228,
+        "height": 329
+      },
+      "source_size": [
+        1536,
+        1024
+      ],
+      "size": [
+        228,
+        329
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Roll cage trolley with a parcel."
+    },
+    {
+      "id": "hand_truck_station",
+      "path": "assets/automation/logistics/hand_truck_station.png",
+      "category": "logistics",
+      "source": "assets/automation/source/3.png",
+      "crop": {
+        "x": 1341,
+        "y": 618,
+        "width": 181,
+        "height": 279
+      },
+      "source_size": [
+        1536,
+        1024
+      ],
+      "size": [
+        181,
+        279
+      ],
+      "transparent": true,
+      "method": "original alpha kept",
+      "limitations": null,
+      "usage": "Blue hand truck with a parcel (station style)."
+    },
+    {
+      "id": "blueprint_roll",
+      "path": "assets/automation/workbench/blueprint_roll.png",
+      "category": "workbench",
+      "source": "assets/automation/source/4.png",
+      "crop": {
+        "x": 32,
+        "y": 14,
+        "width": 656,
+        "height": 366
+      },
+      "source_size": [
+        1376,
+        768
+      ],
+      "size": [
+        656,
+        366
+      ],
+      "transparent": true,
+      "method": "solid core opaque + colour-to-alpha from white for shadows/glow",
+      "limitations": "The lower-right brass clip is part of the blueprint and stays attached.",
+      "usage": "Unrolled blueprint with a brass clip (project sheet)."
+    },
+    {
+      "id": "binder_clip",
+      "path": "assets/automation/workbench/binder_clip.png",
+      "category": "workbench",
+      "source": "assets/automation/source/4.png",
+      "crop": {
+        "x": 461,
+        "y": 25,
+        "width": 179,
+        "height": 141
+      },
+      "source_size": [
+        1376,
+        768
+      ],
+      "size": [
+        179,
+        141
+      ],
+      "transparent": true,
+      "method": "solid core opaque + colour-to-alpha from white for shadows/glow",
+      "limitations": null,
+      "usage": "Loose brass binder clip."
+    },
+    {
+      "id": "receipt_printer",
+      "path": "assets/automation/workbench/receipt_printer.png",
+      "category": "workbench",
+      "source": "assets/automation/source/4.png",
+      "crop": {
+        "x": 744,
+        "y": 28,
+        "width": 301,
+        "height": 298
+      },
+      "source_size": [
+        1376,
+        768
+      ],
+      "size": [
+        301,
+        298
+      ],
+      "transparent": true,
+      "method": "solid core opaque + colour-to-alpha from white for shadows/glow",
+      "limitations": "Receipt paper is near-white on a white sheet; extracted with a local low threshold. Check its serrated top edge on dark backgrounds.",
+      "usage": "Receipt printer printing a chart receipt."
+    },
+    {
+      "id": "project_drawer",
+      "path": "assets/automation/workbench/project_drawer.png",
+      "category": "workbench",
+      "source": "assets/automation/source/4.png",
+      "crop": {
+        "x": 1023,
+        "y": 26,
+        "width": 351,
+        "height": 300
+      },
+      "source_size": [
+        1376,
+        768
+      ],
+      "size": [
+        351,
+        300
+      ],
+      "transparent": true,
+      "method": "solid core opaque + colour-to-alpha from white for shadows/glow",
+      "limitations": null,
+      "usage": "Wooden card-catalogue drawer with file cards (project index)."
+    },
+    {
+      "id": "contact_tag",
+      "path": "assets/automation/workbench/contact_tag.png",
+      "category": "workbench",
+      "source": "assets/automation/source/4.png",
+      "crop": {
+        "x": 32,
+        "y": 333,
+        "width": 228,
+        "height": 232
+      },
+      "source_size": [
+        1376,
+        768
+      ],
+      "size": [
+        228,
+        232
+      ],
+      "transparent": true,
+      "method": "solid core opaque + colour-to-alpha from white for shadows/glow",
+      "limitations": null,
+      "usage": "Brass name tag with leather strap (contact)."
+    },
+    {
+      "id": "lamp_pull_chain",
+      "path": "assets/automation/workbench/lamp_pull_chain.png",
+      "category": "workbench",
+      "source": "assets/automation/source/4.png",
+      "crop": {
+        "x": 324,
+        "y": 405,
+        "width": 95,
+        "height": 303
+      },
+      "source_size": [
+        1376,
+        768
+      ],
+      "size": [
+        95,
+        303
+      ],
+      "transparent": true,
+      "method": "solid core opaque + colour-to-alpha from white for shadows/glow",
+      "limitations": null,
+      "usage": "Brass ball-chain pull switch (theme toggle)."
+    },
+    {
+      "id": "page_corner_portal",
+      "path": "assets/automation/workbench/page_corner_portal.png",
+      "category": "workbench",
+      "source": "assets/automation/source/4.png",
+      "crop": {
+        "x": 449,
+        "y": 378,
+        "width": 384,
+        "height": 354
+      },
+      "source_size": [
+        1376,
+        768
+      ],
+      "size": [
+        384,
+        354
+      ],
+      "transparent": true,
+      "method": "solid core opaque + colour-to-alpha from white for shadows/glow",
+      "limitations": null,
+      "usage": "Book with a curling page revealing a mechanism (page turn / portal)."
+    },
+    {
+      "id": "magnifier",
+      "path": "assets/automation/workbench/magnifier.png",
+      "category": "workbench",
+      "source": "assets/automation/source/4.png",
+      "crop": {
+        "x": 848,
+        "y": 334,
+        "width": 194,
+        "height": 159
+      },
+      "source_size": [
+        1376,
+        768
+      ],
+      "size": [
+        194,
+        159
+      ],
+      "transparent": true,
+      "method": "solid core opaque + colour-to-alpha from white for shadows/glow",
+      "limitations": null,
+      "usage": "Brass magnifying glass (inspect)."
+    },
+    {
+      "id": "pen",
+      "path": "assets/automation/workbench/pen.png",
+      "category": "workbench",
+      "source": "assets/automation/source/4.png",
+      "crop": {
+        "x": 917,
+        "y": 411,
+        "width": 132,
+        "height": 109
+      },
+      "source_size": [
+        1376,
+        768
+      ],
+      "size": [
+        132,
+        109
+      ],
+      "transparent": true,
+      "method": "solid core opaque + colour-to-alpha from white for shadows/glow",
+      "limitations": "Overlaps the ruler; separated by component.",
+      "usage": "Mechanical pen."
+    },
+    {
+      "id": "ruler",
+      "path": "assets/automation/workbench/ruler.png",
+      "category": "workbench",
+      "source": "assets/automation/source/4.png",
+      "crop": {
+        "x": 957,
+        "y": 425,
+        "width": 135,
+        "height": 107
+      },
+      "source_size": [
+        1376,
+        768
+      ],
+      "size": [
+        135,
+        107
+      ],
+      "transparent": true,
+      "method": "solid core opaque + colour-to-alpha from white for shadows/glow",
+      "limitations": "Overlaps the pen; separated by component.",
+      "usage": "Steel ruler."
+    },
+    {
+      "id": "notebook",
+      "path": "assets/automation/workbench/notebook.png",
+      "category": "workbench",
+      "source": "assets/automation/source/4.png",
+      "crop": {
+        "x": 1057,
+        "y": 335,
+        "width": 229,
+        "height": 177
+      },
+      "source_size": [
+        1376,
+        768
+      ],
+      "size": [
+        229,
+        177
+      ],
+      "transparent": true,
+      "method": "solid core opaque + colour-to-alpha from white for shadows/glow",
+      "limitations": null,
+      "usage": "Green clothbound notebook with ribbon."
+    },
+    {
+      "id": "tool_tray",
+      "path": "assets/automation/workbench/tool_tray.png",
+      "category": "workbench",
+      "source": "assets/automation/source/4.png",
+      "crop": {
+        "x": 1214,
+        "y": 321,
+        "width": 159,
+        "height": 118
+      },
+      "source_size": [
+        1376,
+        768
+      ],
+      "size": [
+        159,
+        118
+      ],
+      "transparent": true,
+      "method": "solid core opaque + colour-to-alpha from white for shadows/glow",
+      "limitations": null,
+      "usage": "Graphite tool tray."
+    },
+    {
+      "id": "paper_clips",
+      "path": "assets/automation/workbench/paper_clips.png",
+      "category": "workbench",
+      "source": "assets/automation/source/4.png",
+      "crop": {
+        "x": 1235,
+        "y": 429,
+        "width": 95,
+        "height": 72
+      },
+      "source_size": [
+        1376,
+        768
+      ],
+      "size": [
+        95,
+        72
+      ],
+      "transparent": true,
+      "method": "solid core opaque + colour-to-alpha from white for shadows/glow",
+      "limitations": "Small (about 80px wide).",
+      "usage": "Two paper clips."
+    },
+    {
+      "id": "gears_scatter",
+      "path": "assets/automation/workbench/gears_scatter.png",
+      "category": "workbench",
+      "source": "assets/automation/source/4.png",
+      "crop": {
+        "x": 880,
+        "y": 588,
+        "width": 188,
+        "height": 148
+      },
+      "source_size": [
+        1376,
+        768
+      ],
+      "size": [
+        188,
+        148
+      ],
+      "transparent": true,
+      "method": "solid core opaque + colour-to-alpha from white for shadows/glow",
+      "limitations": null,
+      "usage": "Four small brass gears."
+    },
+    {
+      "id": "bolts_scatter",
+      "path": "assets/automation/workbench/bolts_scatter.png",
+      "category": "workbench",
+      "source": "assets/automation/source/4.png",
+      "crop": {
+        "x": 1031,
+        "y": 585,
+        "width": 99,
+        "height": 147
+      },
+      "source_size": [
+        1376,
+        768
+      ],
+      "size": [
+        99,
+        147
+      ],
+      "transparent": true,
+      "method": "solid core opaque + colour-to-alpha from white for shadows/glow",
+      "limitations": "Small (about 80px wide).",
+      "usage": "Three steel bolts."
+    },
+    {
+      "id": "desk_lamp",
+      "path": "assets/automation/workbench/desk_lamp.png",
+      "category": "workbench",
+      "source": "assets/automation/source/4.png",
+      "crop": {
+        "x": 1156,
+        "y": 500,
+        "width": 185,
+        "height": 251
+      },
+      "source_size": [
+        1376,
+        768
+      ],
+      "size": [
+        185,
+        251
+      ],
+      "transparent": true,
+      "method": "solid core opaque + colour-to-alpha from white for shadows/glow",
+      "limitations": "The warm glow is kept as semi-transparent amber (colour-to-alpha from white).",
+      "usage": "Sage-green desk lamp, lit, with warm glow."
+    },
+    {
+      "id": "gear_pair",
+      "path": "assets/automation/workbench/gear_pair.png",
+      "category": "workbench",
+      "source": "assets/automation/source/4.png",
+      "crop": {
+        "x": 26,
+        "y": 605,
+        "width": 240,
+        "height": 138
+      },
+      "source_size": [
+        1376,
+        768
+      ],
+      "size": [
+        240,
+        138
+      ],
+      "transparent": true,
+      "method": "solid core opaque + colour-to-alpha from white for shadows/glow",
+      "limitations": null,
+      "usage": "Meshed steel and brass gears."
+    }
+  ]
+}

@@ -51,6 +51,7 @@ class ProjectPhone extends ConsumerStatefulWidget {
   const ProjectPhone({
     super.key,
     required this.study,
+    this.deviceKey,
     this.next,
     this.autoAdvance = false,
     this.onCycleEnd,
@@ -60,6 +61,9 @@ class ProjectPhone extends ConsumerStatefulWidget {
   });
 
   final CaseStudy study;
+
+  /// Optional key attached to the phone bezel frame for exact alignment.
+  final GlobalKey? deviceKey;
 
   /// Preloaded in the background (poster and video) after a switch.
   final CaseStudy? next;
@@ -151,8 +155,11 @@ class _ProjectPhoneState extends ConsumerState<ProjectPhone>
       _slide = 0;
       _endHandled = false;
       _paused = MediaQuery.disableAnimationsOf(context);
-      _slides.value = 0;
-      widget.progress?.value = 0;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _slides.value = 0;
+        widget.progress?.value = 0;
+      });
       _onStage.add(widget.study.slug);
       // At most two players: drop a preloaded one we didn't switch to.
       for (final slug in [..._videos.keys]) {
@@ -404,9 +411,10 @@ class _ProjectPhoneState extends ConsumerState<ProjectPhone>
               'One frame for every project: only the screen cross-fades. The '
               'poster paints first and the video fades in over it once '
               'decoded, so a switch never shows a blank frame.',
-          source: 'lib/features/work/widgets/project_phone.dart:401',
+          source: 'lib/features/work/widgets/project_phone.dart:404',
           tokens: const ['AppDecorations.ruleStrong', 'surfaceContainerLow'],
           child: Container(
+            key: widget.deviceKey,
             padding: const EdgeInsets.all(bezel),
             decoration: BoxDecoration(
               color: scheme.surfaceContainerLow,
@@ -639,6 +647,13 @@ class _Shot extends StatelessWidget {
       width: double.infinity,
       height: double.infinity,
       gaplessPlayback: true,
+      frameBuilder: (context, child, frame, syncLoaded) {
+        if (syncLoaded || frame != null) return child;
+        return ColoredBox(
+          color: Theme.of(context).colorScheme.surfaceContainerLow,
+          child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+        );
+      },
       errorBuilder: (_, _, _) => well,
     );
   }

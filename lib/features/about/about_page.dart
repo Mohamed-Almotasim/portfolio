@@ -43,12 +43,22 @@ class _AboutPageState extends ConsumerState<AboutPage> {
   @override
   void initState() {
     super.initState();
-    if (widget.showBuilt) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        final ctx = _builtKey.currentContext;
-        if (ctx != null) Scrollable.ensureVisible(ctx);
-      });
+    if (widget.showBuilt) _scrollToBuilt();
+  }
+
+  @override
+  void didUpdateWidget(covariant AboutPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!oldWidget.showBuilt && widget.showBuilt) {
+      _scrollToBuilt();
     }
+  }
+
+  void _scrollToBuilt() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = _builtKey.currentContext;
+      if (ctx != null) Scrollable.ensureVisible(ctx);
+    });
   }
 
   @override

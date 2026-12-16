@@ -176,7 +176,9 @@ When developer mode is on, the real site shows its own layout:
 ## 8. Components (rules shared across pages)
 
 - **Navbar:**
-  - The wordmark in display or mono, then the existing destinations in mono `label`, then one action.
+  - The wordmark in display or mono, then the existing destinations in mono `label`, then three small 48 px keys (language `ع`/`EN`, theme moon/sun, Inspect magnifier, filled while on), then one strong action: **Start a project** (accent fill, arrow), `Hire me` on phones and tablets.
+  - Phones keep only Hire me and the menu in the bar; theme, Inspect and language live in the drawer.
+  - The switch into Automation is not in the bar: it floats at the bottom-left corner (the full plate on desktop, the gear alone below 1024 px).
   - The active link is accent text with a 2px accent underline.
   - The bar is a plain ground strip with a strong bottom rule. No blur and no glass.
 - **Buttons:**
@@ -230,3 +232,143 @@ These show as `TODO(me)` until real values exist, or are hidden:
 - case-study images and outcomes
 - proof stats (hidden until real)
 - repository and demo links (shown only when real)
+
+
+## 12. The Automation Laboratory: "The model-maker's bench"
+
+`/automation` is a second environment, not another Flutter page. It shares infrastructure with this site (routing, localization, accessibility helpers, theme plumbing, the snapshot transition) but **none of §1–§10's presentation**: no Archivo Expanded, no drafting corners, no Inspector, no orange accent (except where the bench shows the Flutter page underneath, §12.7). Sections 12.1–12.10 are its rules; inside `/automation` they win. Code: `features/automation/automation_theme.dart` (`BenchColors`, `BlueprintColors`, `LabTokens`, `LabShape`, `LabType`). Product and architecture notes: `docs/automation.md`.
+
+**Identity.** A miniature delivery town on a plywood board, on a model-maker's workbench. Visitors look down at a small world someone built by hand and fitted with instruments: brass hardware, a cable conduit, a flip clock, labelled stations. Then they find out it runs.
+
+**Personality.** Patient, precise, slightly wry. Things move with small physical tells (a van settling, a barrier lifting, a driver drumming on the roof while a hand-over is missing). Playful, never childish: no faces on vehicles, no speech bubbles, no confetti. Technical, never a dashboard: no cards in a grid, no tabs, no KPI tiles.
+
+**Avoid:** generic dashboard cards and tabs, a navbar, neon, glows, decorative gradients, random decoration, technical grids on the board, filling every space.
+
+### 12.1 Materials and colour
+
+Materials, not UI greys. Light falls from the **top left**: top faces are lighter (`LabTokens.topOf`), contact shadows fall down and to the right, everything is matte.
+
+| Material | Use | Light | Dark (after hours) |
+|---|---|---|---|
+| Workshop wall (`ground`) | the page | `#E8E4DA` | `#121416` |
+| Birch ply (`ply`, `plyEdge`) | board rim and front edge, drawer, wooden details | `#E0C79B` / `#BF9F72` | `#8A7454` / `#5F4F3A` |
+| Sage paint (`terrain`, `terrainShade`) | the board's terrain, the median | `#B4C49A` / `#9EB083` | `#55634A` / `#48553F` |
+| Matte asphalt (`road`) | roads, the console, the printer | `#3A3F45` | `#1E2226` |
+| Chalk (`roadMark`) | road markings, signs, console text | `#F1ECE0` | `#D2CBB9` |
+| Brass (`brass`, `brassShade`) | screws, nameplate, lamp chain, contact tag | `#C1924A` | `#CB9C50` |
+| Paper (`paper`) | receipt, index cards (stays light, lamp-lit; text always `paperInk`) | `#FAF7F0` | `#EDE7DA` |
+| Lamp (`lamp`) | windows, street lamp, headlights, beacon, the lamp pool | `#FFD27A` | `#FFCF73` |
+
+Process identities, each with a **cue that is not colour**:
+
+| Identity | Colour | On the board | In the blueprint / receipt |
+|---|---|---|---|
+| By hand | amber `#E3A21A` (dark `#F0BC43`) | a worker in amber overalls with a clipboard beside the station; amber striped stop line | hand icon + "By hand"; amber header |
+| Workflow | cobalt `#2A55D6` (dark `#7D9CFF`) | a cobalt module with a bolt fitted on the station, a drop cable, the conduit beside car B's road; no stop line | bolt icon + "Workflow"; solid wire with what it carries |
+| A person deciding | violet `#7450CF` (dark `#B39AFF`) | a booth with a violet roof, a seated person behind the window, a diamond on the roof; violet stop line; a cable socket when it joins the workflow | person icon + "Person" |
+
+Contrast ratios are in `automation_theme.dart` beside each colour (WCAG, against the ground of the same theme).
+
+**Dark is the same bench after hours**, not an inversion: the wall goes dark, the board dims but keeps its materials, a faint warm lamp pool sits around the board, the warehouse lamps, the house window, the street lamp and both vans' headlights come on. Paper stays paper.
+
+### 12.2 Typography
+
+IBM Plex Sans throughout, sentence case. IBM Plex Mono only for instruments and stamped hardware: the flip clock, the van slates, the receipt, the nameplate and contact tag. Anything in mono is a measurement or a label stamped on an object.
+
+### 12.3 The miniature world (`lab/bench_world.dart`)
+
+- **Board:** a plywood slab with a darker front edge, brass screws in the corners and a soft contact shadow; inside the rim, painted sage terrain. No grid. Its aspect is capped (height ≤ 0.58 × width on desktop) so the wall around it stays as breathing room.
+- **Scale:** the world is laid out on a logical board and scaled up to fill the real one (`RaceStage`, factor 1–1.5), so a bigger screen is a closer look, not a sparser town.
+- **Roads:** asphalt with chalk kerbs and dashed centre lines, checkered start and finish. One road per van, a planted median between them with bush clumps and the checkpoint signs (chalk on slate, pressable).
+- **Warehouse:** painted sheet metal with an eave, ribbed cladding, a roll-up door and a lamp where each road leaves, pallets on its apron.
+- **Customer's house:** walls, a terracotta roof, a door, a window that lights after hours, a mailbox at the gate, the customer at the door: waiting, then holding the parcel, then waving once both vans have arrived.
+- **Stations:** order kiosk (screen lights up in the workflow), payment booth and barrier (the arm lifts in the workflow), approval booth (always a person), parcel scale, post box (the flag goes up in the workflow). Fittings as in §12.1.
+- **Conduit:** car B's hand-overs, from the same `wireStateOf` the blueprint uses: a laid cobalt cable with clamps (flowing), dashed amber (wired but someone carries it), two unplugged ends (missing). Board and graph cannot disagree.
+- **Vans:** one body for both (rounded-nose step van, parcel strapped on the roof, plate letter A/B). Van A: amber, a clipboard on the dash. Van B: cobalt, a roof beacon and a side cable socket. Tells: wheels turn with distance, a small bob while driving, a nose dip and brake lights at a stop, the beacon lights at an automated check, the driver stands out with the clipboard while working by hand, drums on the roof while a hand-over is missing, headlights after hours. All derived from the race clock: nothing moves while the vans wait.
+- **Scenery:** a few trees, a bench, a street lamp, pallets. About 40 % of the board stays plain terrain.
+
+### 12.4 Controls
+
+| Control | Treatment |
+|---|---|
+| **Race / Race again** | `LabButton` start key: chalk fill, asphalt text, flag, on the asphalt console. |
+| **Automate it** | `LabButton` automate key: cobalt. Starts the website-wide sequence (§12.9). |
+| Flip clock | three dark flip digits in chalk mono, "Time N units" to screen readers. |
+| Van slates | per van: a coloured letter tile and its status in chalk mono. |
+| Checkpoint signs | chalk on slate in the median; press to open the task in the blueprint (lamp-coloured edge when selected). |
+| Back to the start | a chalk icon key on the console after a race. |
+
+All keys ≥ 44 px, visible focus (brass ring on bench objects, the theme focus ring on keys).
+
+### 12.5 Motion
+
+Every motion shows a state change: vans move because the clock runs; a station is refitted when its task changes owner; a wire draws when a hand-over is wired; tools slide when they open. Durations come from `AutomateTimings` (§12.9). Reduced motion: the race completes at once, wires and nodes appear without travel, tools appear without sliding, the camera never moves; every step still gets its turn.
+
+### 12.6 The bench instead of a navbar (`features/automation/bench_fixtures.dart`, shell)
+
+No bar, no links. Fixed to the bench:
+
+- **Brass nameplate** (top start): `MA · Automation Laboratory` stamped in mono between two screws; back to the bench.
+- **Brass contact tag** (top end): `Hire me` on a brass tag hanging from a screw, always visible; on `/automation` it opens the contact card, elsewhere the contact page. It swings slightly on hover and glows while the sequence points at it.
+- **Desk lamp pull-chain** (top end): the theme switch. A tug drops the bead and lets it spring back; spoken as "Desk lamp: switch to dark/light theme".
+- **Page corner** (bottom start): §12.7.
+- **Language key** (top end, between the tag and the chain): a small brass key stamped `ع` or `EN`, the other language; spoken with its full name. It takes the bench apart and rebuilds it in that language (§12.11).
+
+### 12.7 Experience portal
+
+The Flutter site is the **paper face**; the laboratory is the **bench under it**. One `PageCorner` widget (`features/automation/bench_fixtures.dart`) draws both portals; each shows the other experience underneath.
+
+- **Automation side** (bottom start): the bench's sheet is dog-eared, showing Flutter paper, a ruler, the ember and `Flutter`. Hover or focus peels it further (72 → 96 px). "Switch to Flutter Engineering", button.
+- **Flutter side** (`AutomationPortal`, `features/automation/experience_portal.dart`, passed to `AppShell` as `portal`): the Flutter page's bottom left corner is dog-eared, showing birch ply, a ruler, brass and `Automation` (84 → 108 px). Always bottom left, in both languages (bottom right holds scroll-to-top). "Switch to Automation Laboratory", button, accent focus ring. No floating button, no navbar item.
+- **The switch** (`switchExperience`): `SnapshotTransitionHost` pictures the screen, `router.go` runs underneath (one history entry), and an effect from `shared/layout/page_turn_effects.dart` takes the picture away. The shells have no page animation of their own (`NoTransitionPage`), so what is uncovered is the settled destination.
+  - **Flutter → Automation, `PageRollEffect`** (1.7 s, `easeInOutCubic`): the page rolls up from the bottom left corner on a 45° line into a paper roll that thickens as it goes (radius 16 → 60 px), the sheet's back outside with the print faintly showing through mirrored, shadows ahead of and behind the roll.
+  - **Automation → Flutter, `PageFlipEffect`** (1.5 s): the bench's corner lifts and curls (first quarter), then the sheet folds over on itself and is carried off, the fold swinging from 45° to 15° off upright like a book page; the flap shows the sheet's back with a soft shadow on the page below. Mirrored from the bottom right in Arabic.
+- Browser back and forward switch at once, without the turn. Reduced motion: the host's 250 ms crossfade; corners don't peel.
+
+### 12.8 Artwork
+
+Code-drawn first, replaceable later. `BenchArt` (`lab/bench_art.dart`) holds optional decoded images by id; each drawing in `RaceBoardPainter` asks for its id (and state) first and paints the code version when there is none. The commission spec is in `docs/automation.md` ("Custom assets").
+
+### 12.9 The bench layout, the tools and the sequence
+
+`/automation` is one screen with no page scroll: the fixtures strip, the board, the console in front of it, and three tools at rest on the bench:
+
+| Tool | At rest | Open | The board |
+|---|---|---|---|
+| **Process** | a blueprint roll at the start edge | an unrolled blueprint (Prussian blue, chalk lines, the one place with a grid), car B's node editor | moves aside (start side, 36 %, 360–480 px) |
+| **Results** | a receipt printer at the end edge; its paper tongue grows with each race, its lamp lights when there is a receipt | a receipt with a torn edge, feeding out (900 ms): winner, totals, difference, breakdown, previous run, the units note, "Bring one process you repeat" | moves aside (end side, 30 %, 320–400 px) |
+| **Projects** | a birch card drawer at the front end corner | index cards from the automation archive, or the empty-state card | shrinks above it (36 % of the height) |
+| Contact | the brass tag | a brass-framed card | shrinks below it |
+
+One tool at a time; it slides in 480 ms `easeInOutCubic` while the board resizes on the same curve. Phones: the board runs top to bottom, the tools lie in a tray under the console and open as bottom sheets (64 % of the height).
+
+**Automate it** (`lab/site_sequence.dart`): the website runs its own workflow. The website's graph (Experiment → Process → Execution → Results → Projects, Results → Contact) is laid over the board on blueprint paper: nodes appear one by one, wires draw from output to input pin and latch, one lamp-coloured pulse runs through. Then the graph folds into a strip above the board and the page executes it: the camera leans in on the start line (experiment), the blueprint opens and car B is wired task by task (process), the board gets the whole bench and the race runs (execution), the receipt prints (results), the drawer opens (projects), the brass tag glows (contact). It finishes at the results with Replay, Back to the start, and Explore (Process, Results, Projects, Contact). Next skips a beat; Stop, Esc, opening a tool by hand or leaving the page ends it. Node states: placed (ring), connected (link), armed (bolt), running (play, white), done (tick).
+
+### 12.10 Words
+
+The question lives in the console (`Same process. Who wins?`), the result in one sentence, everything else is shown. The receipt and the drawer say plainly that these are simulated units and that there are no automation projects yet.
+
+### 12.11 Changing language: the bench comes apart (`lab/mechanical_transition.dart`)
+
+The Flutter side keeps its dust. On the bench, a language change lifts a random handful of the bench's own pieces (props on the board, signs, fixtures, desk tools, console parts), scatters them, and brings each back to wherever the new language's layout puts it. The rest stay put, so the bench always holds together.
+
+- **Which:** usually 12–24 pieces, sometimes 6–11, now and then 25–32; never more than 70 % of what is on screen; spread over the manifest categories (at least three; at most one building); never the same set twice in a row.
+- **How:** lift with a short shiver and a shadow (250 ms), out 450–700 ms (straight, diagonal, up; some turn, a few flip), a short drift, back 550–850 ms on a bowed path, a touch past and settle (200 ms). Vans drive off and back with a skid, parcels and workers hop, the blueprint roll rolls, the receipt and tags flutter, the page corner curls. A few amber sparks (lamp colour) where a piece comes off and lands; thin brass outlines mark the empty mounts. No flash, no glow, no shake.
+- **Language:** the old screen fades into the new one while the pieces are away; they land on the new layout (measured after it is laid out, and again just before they return).
+- **Reduced motion:** the host's short crossfade, nothing flies.
+
+### 12.12 The phone bench: focus (`lab/phone_focus.dart`)
+
+Below 720 px (where the roads already turn to run down the board and the tools move into a tray) the bench rearranges itself around what the visitor is using. Wide benches never do: every piece stays in view there.
+
+| Focus | Board | Console | Tray | Fixtures strip |
+|---|---|---|---|---|
+| Resting | leads, full width | short: keys, clock, status | at rest | in place |
+| Race (brass tag "Closer", or a tap on the board) | takes the freed room | full: keys, clock, both slates, status; docked at the bottom beside the page corner | slides down out of view | folds up |
+| Tool (Process, Results, Projects from the tray) | stays, set back (94 %) and dimmed; a tap on it brings the race forward | slides down | slides down | in place |
+
+- One focus at a time (`StageState.panel` or `StageState.raceFocused`, never both). Racing, editing the blueprint or reading the receipt inside a focus never re-triggers one.
+- The way back is always the same place: the brass tag on the board's corner reads "Back to bench" in the race focus; a tool keeps its ✕; Esc works in both. Race state, the wiring and the receipts are untouched by any focus change.
+- Movement: the panels' own 480 ms `easeInOutCubic` (`AutomateTimings.panelMove`); everything moves together, nothing jumps. Reduced motion: the same arrangement, no movement.
+- The contact card stays its small sheet; it is not a focus. The page corner never moves.
+- Automate it is its own guided sequence: starting it ends any focus and the phone bench keeps its plain arrangement (full console, tray, sheets) for the whole run.

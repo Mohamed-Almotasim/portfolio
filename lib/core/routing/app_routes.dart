@@ -3,6 +3,17 @@ import 'package:portfolio/l10n/app_localizations.dart';
 
 abstract final class AppRoutes {
   static const home = '/';
+
+  /// Old name for the Flutter landing page; redirects to [home].
+  static const flutter = '/flutter';
+
+  /// The Automation experience; it has its own shell (features/automation).
+  static const automation = '/automation';
+
+  /// Old Automation playground URL; redirects to [automation].
+  static const automationPlayground = '/automation/playground';
+  static const automationCaseStudies = '/automation/case-studies';
+  static const automationContact = '/automation/contact';
   static const work = '/work';
   static String caseStudy(String slug) => '/work/$slug';
   static const playground = '/playground';
@@ -20,6 +31,10 @@ abstract final class AppRoutes {
   static const architecture = '/architecture'; // → aboutBuilt
   static const services = '/services'; // → contact
 }
+
+/// True for `/automation` and anything under it.
+bool isAutomationPath(String path) =>
+    path == AppRoutes.automation || path.startsWith('${AppRoutes.automation}/');
 
 class NavDestination {
   const NavDestination({
@@ -42,7 +57,7 @@ class NavDestination {
   };
 }
 
-/// Single source for the navbar, drawer and footer links, in display order.
+/// Single source for the navbar, drawer and fallback page links.
 /// Home is the wordmark.
 const navDestinations = [
   NavDestination(label: 'Work', path: AppRoutes.work, icon: Icons.work_outline),

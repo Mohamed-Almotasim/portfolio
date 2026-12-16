@@ -10,6 +10,11 @@ import 'package:portfolio/core/theme/app_typography.dart';
 /// Every page a visitor can land on, including the redirecting old URLs.
 const allRoutes = [
   '/',
+  '/flutter',
+  '/automation',
+  '/automation/playground',
+  '/automation/case-studies',
+  '/automation/contact',
   '/work',
   '/work/dukkan',
   '/work/recall',
@@ -49,8 +54,10 @@ Future<GoRouter> pumpApp(
   addTearDown(tester.view.reset);
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   final router = createRouter(initialLocation: path);
+  addTearDown(router.dispose);
   await tester.pumpWidget(
     ProviderScope(
+      key: UniqueKey(),
       overrides: [routerProvider.overrideWithValue(router), ...overrides],
       child: const PortfolioApp(),
     ),

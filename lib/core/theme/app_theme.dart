@@ -41,14 +41,33 @@ abstract final class AppTheme {
         )
       : _build(AppColors.dark, AppDecorations.dark, compact, arabic, tokens);
 
+  /// The same component themes over another palette: the Automation
+  /// experience (features/automation/automation_theme.dart). The palette's
+  /// own accent is kept; inspector tokens never apply. Not cached here.
+  static ThemeData withPalette(
+    ColorScheme scheme,
+    AppDecorations deco, {
+    bool compact = false,
+  }) => _build(
+    scheme,
+    deco,
+    compact,
+    false,
+    const ThemeTokens(),
+    keepAccent: true,
+  );
+
   static ThemeData _build(
     ColorScheme scheme,
     AppDecorations deco,
     bool compact,
     bool arabic,
-    ThemeTokens t,
-  ) {
-    final a = t.accent.colors(scheme.brightness);
+    ThemeTokens t, {
+    bool keepAccent = false,
+  }) {
+    final a = keepAccent
+        ? (fill: deco.accent, text: deco.accentText, on: deco.onAccent)
+        : t.accent.colors(scheme.brightness);
     final s = scheme.copyWith(primary: a.text);
     final d = deco.copyWith(
       accent: a.fill,

@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:portfolio/core/routing/app_routes.dart';
+import 'package:portfolio/features/automation/automation_shell.dart';
 import 'package:portfolio/features/landing/landing_page.dart';
 import 'package:portfolio/features/landing/widgets/home_sections.dart';
 import 'package:portfolio/features/work/work_page.dart';
+import 'package:portfolio/shared/layout/app_page.dart';
 import 'package:portfolio/shared/widgets/app_navbar.dart';
 import 'package:portfolio/shared/widgets/theme_toggle_button.dart';
 
@@ -94,7 +97,7 @@ void main() {
     }
   }
 
-  testWidgets('compact bar: monogram, Hire me and menu only', (tester) async {
+  testWidgets('compact bar: monogram, Hire me and menu', (tester) async {
     await pumpApp(tester, size: const Size(390, 844));
     final bar = find.byType(AppNavbar);
     Finder inBar(Finder f) => find.descendant(of: bar, matching: f);
@@ -120,6 +123,37 @@ void main() {
   testWidgets('no hamburger at 1024px', (tester) async {
     await pumpApp(tester, size: const Size(1024, 900));
     expect(find.byIcon(Icons.menu), findsNothing);
+    expect(
+      find.descendant(
+        of: find.byType(AppNavbar),
+        matching: find.text('Automation Lab'),
+      ),
+      findsNothing,
+    );
+  });
+
+  testWidgets('the folded corner reserves no page height on Flutter routes', (
+    tester,
+  ) async {
+    const size = Size(948, 900);
+    const flutterPages = [
+      '/',
+      '/work',
+      '/work/dukkan',
+      '/work/recall',
+      '/playground',
+      '/about',
+      '/contact',
+    ];
+    for (final path in flutterPages) {
+      await pumpApp(tester, path: path, size: size);
+      final page = find.byType(AppPage);
+      expect(page, findsOneWidget, reason: path);
+      final scroll = find
+          .descendant(of: page, matching: find.byType(SingleChildScrollView))
+          .first;
+      expect(tester.getSize(scroll).height, size.height, reason: path);
+    }
   });
 
   testWidgets('unknown route shows 404 and Back home works', (tester) async {
@@ -141,6 +175,33 @@ void main() {
     expect(find.byType(WorkPage), findsOneWidget);
     // Same element: the shell was not rebuilt from scratch.
     expect(tester.element(find.byType(AppNavbar)), same(navbar));
+  });
+
+  testWidgets('Automation Lab is reached through the corner, not the menu', (
+    tester,
+  ) async {
+    final router = await pumpApp(tester, size: const Size(948, 900));
+    final corner = find.bySemanticsLabel('Switch to Automation Laboratory');
+    final cornerRect = tester.getRect(corner);
+    await tester.tapAt(Offset(cornerRect.right - 8, cornerRect.top + 4));
+    await settle(tester);
+    expect(router.state.uri.path, '/');
+
+    await tester.tap(find.byIcon(Icons.menu));
+    await settle(tester);
+    expect(find.text('Automation Lab'), findsNothing);
+    expect(
+      navDestinations.any(
+        (destination) => destination.path == AppRoutes.automation,
+      ),
+      isFalse,
+    );
+    await tester.tapAt(const Offset(900, 450));
+    await settle(tester);
+    await tester.tap(find.bySemanticsLabel('Switch to Automation Laboratory'));
+    await settle(tester);
+    expect(router.state.uri.path, '/automation');
+    expect(find.byType(AutomationShell), findsOneWidget);
   });
 
   testWidgets('sections below the fold reveal only once scrolled into view', (

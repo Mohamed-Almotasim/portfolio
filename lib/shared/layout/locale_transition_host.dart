@@ -1,10 +1,11 @@
 import 'dart:math' as math;
-import 'dart:typed_data';
+
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:intl/intl.dart' as intl;
+import 'package:portfolio/shared/layout/snapshot_transition.dart';
 
 /// How the old screen leaves when the language changes.
 enum LocaleTransitionStyle {
@@ -17,6 +18,9 @@ enum LocaleTransitionStyle {
 /// underneath, then removes the picture with [style], sweeping in the new
 /// language's reading direction. It knows nothing about how the locale is
 /// stored. Reach it with [LocaleTransitionHost.of] and call `switchLocale`.
+///
+/// A thin adapter: the lifecycle is [SnapshotTransitionHost], the look is
+/// [DustEffect] (or [CrossfadeEffect] under reduced motion).
 class LocaleTransitionHost extends StatefulWidget {
   const LocaleTransitionHost({
     super.key,
@@ -47,125 +51,79 @@ class LocaleTransitionHost extends StatefulWidget {
   State<LocaleTransitionHost> createState() => LocaleTransitionHostState();
 }
 
-class LocaleTransitionHostState extends State<LocaleTransitionHost>
-    with SingleTickerProviderStateMixin {
-  final _boundary = GlobalKey();
-  late final _controller = AnimationController(vsync: this)
-    ..addStatusListener((s) {
-      if (s == AnimationStatus.completed) _finish();
-    });
+class LocaleTransitionHostState extends State<LocaleTransitionHost> {
+  final _host = GlobalKey<SnapshotTransitionHostState>();
 
   /// True from [switchLocale] until the transition ends. Toggles listen to
   /// this and disable themselves.
-  final running = ValueNotifier(false);
+  ValueListenable<bool> get running => _host.currentState!.running;
 
-  ui.Image? _snapshot;
-  _Dust? _dust;
+  /// Switches to [locale] with the transition (or [effect], for an
+  /// experience with its own look). Ignored while one is running.
+  void switchLocale(Locale locale, {SnapshotEffect? effect}) =>
+      _host.currentState!.run(
+        effect:
+            effect ??
+            switch (widget.style) {
+              LocaleTransitionStyle.disintegrate => DustEffect(
+                duration: widget.duration,
+                rtl: intl.Bidi.isRtlLanguage(locale.languageCode),
+                particleSize: widget.particleSize,
+                maxParticles: widget.maxParticles,
+              ),
+            },
+        change: () => widget.onLocaleChanged(locale),
+      );
 
-  /// Switches to [locale] with the transition. Ignored while one is running.
-  void switchLocale(Locale locale) {
-    if (running.value) return;
-    running.value = true;
-    // After the next paint, so the picture is never of a half-updated frame.
-    WidgetsBinding.instance
-      ..addPostFrameCallback((_) => _start(locale))
-      ..ensureVisualUpdate();
-  }
+  @override
+  Widget build(BuildContext context) =>
+      SnapshotTransitionHost(key: _host, child: widget.child);
+}
 
-  void _start(Locale locale) {
-    if (!mounted) return;
-    final box =
-        _boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-    final size = box.size;
-    // Capped: a 4K screen at 3x would be a needlessly large texture.
-    final image = box.toImageSync(
-      pixelRatio: math.min(MediaQuery.devicePixelRatioOf(context), 2),
-    );
-    final reduced = MediaQuery.disableAnimationsOf(context);
+/// The snapshot breaks into dust, swept from the edge [rtl] reads from.
+class DustEffect extends SnapshotEffect {
+  const DustEffect({
+    required this.duration,
+    required this.rtl,
+    required this.particleSize,
+    required this.maxParticles,
+  });
+
+  @override
+  final Duration duration;
+  final bool rtl;
+  final double particleSize;
+  final int maxParticles;
+
+  @override
+  SnapshotEffectRun start(ui.Image snapshot, Size size) {
     final phone = size.shortestSide < 600;
-    setState(() {
-      _snapshot = image;
-      // Reduced motion: no dust, the painter crossfades instead.
-      _dust = reduced
-          ? null
-          : _Dust(
-              image: image,
-              size: size,
-              rtl: intl.Bidi.isRtlLanguage(locale.languageCode),
-              particleSize: widget.particleSize * (phone ? 1.5 : 1),
-              maxParticles: widget.maxParticles ~/ (phone ? 2 : 1),
-            );
-    });
-    widget.onLocaleChanged(locale);
-    _controller
-      ..duration = reduced ? const Duration(milliseconds: 250) : widget.duration
-      ..forward(from: 0);
-  }
-
-  void _finish() {
-    setState(() {
-      _snapshot?.dispose();
-      _snapshot = null;
-      _dust = null;
-    });
-    running.value = false;
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    _snapshot?.dispose();
-    running.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final snapshot = _snapshot;
-    return Stack(
-      alignment: Alignment.topLeft,
-      fit: StackFit.expand,
-      children: [
-        RepaintBoundary(key: _boundary, child: widget.child),
-        if (snapshot != null)
-          // The page can't be used while its old picture still covers it.
-          AbsorbPointer(
-            child: CustomPaint(
-              size: Size.infinite,
-              painter: _SnapshotPainter(snapshot, _dust, _controller),
-            ),
-          ),
-      ],
+    return _DustRun(
+      snapshot,
+      _Dust(
+        image: snapshot,
+        size: size,
+        rtl: rtl,
+        particleSize: particleSize * (phone ? 1.5 : 1),
+        maxParticles: maxParticles ~/ (phone ? 2 : 1),
+      ),
     );
   }
 }
 
-class _SnapshotPainter extends CustomPainter {
-  _SnapshotPainter(this.image, this.dust, this.progress)
-    : super(repaint: progress);
+class _DustRun extends SnapshotEffectRun {
+  _DustRun(this.image, this.dust);
 
   final ui.Image image;
-  final _Dust? dust;
-  final Animation<double> progress;
+  final _Dust dust;
 
   static final _paint = Paint()
     ..isAntiAlias = false
     ..filterQuality = FilterQuality.low;
 
   @override
-  void paint(Canvas canvas, Size size) {
-    final dust = this.dust;
-    if (dust == null) {
-      paintImage(
-        canvas: canvas,
-        rect: Offset.zero & size,
-        image: image,
-        fit: BoxFit.fill,
-        opacity: 1 - progress.value,
-      );
-      return;
-    }
-    dust.update(Curves.easeInOut.transform(progress.value));
+  void paint(Canvas canvas, Size size, double t) {
+    dust.update(Curves.easeInOut.transform(t));
     // One call for every tile.
     canvas.drawRawAtlas(
       image,
@@ -177,10 +135,6 @@ class _SnapshotPainter extends CustomPainter {
       _paint,
     );
   }
-
-  @override
-  bool shouldRepaint(_SnapshotPainter old) =>
-      old.image != image || old.dust != dust;
 }
 
 /// The snapshot cut into a grid of tiles. Each tile waits for the sweep to

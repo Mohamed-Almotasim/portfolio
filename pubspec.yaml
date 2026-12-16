@@ -34,6 +34,16 @@ flutter:
     - assets/images/
     - assets/projects/
     - assets/google_fonts/
+    # Automation Lab art (docs/automation_assets.md). source/ and previews/ stay unbundled.
+    - assets/automation/manifest.json
+    - assets/automation/vehicles/
+    - assets/automation/characters/
+    - assets/automation/buildings/
+    - assets/automation/scenery/
+    - assets/automation/stations/
+    - assets/automation/logistics/
+    - assets/automation/workbench/
+    - assets/automation/accessories/
     # Inspector "View source" excerpts (inspectorSourceFiles).
     - lib/features/landing/widgets/hero_section.dart
     - lib/features/landing/widgets/project_bench.dart

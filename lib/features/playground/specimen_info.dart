@@ -137,8 +137,6 @@ const specimens = [
   ),
 ];
 
-/// Arabic copy by slug; tags and techniques stay as the code spells them.
-// TODO(me): review these translations.
 const _ar =
     <String, ({String name, String claim, List<String> tryThis, String why})>{
       'one-codebase': (

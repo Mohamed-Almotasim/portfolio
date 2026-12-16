@@ -7,9 +7,11 @@ import 'package:portfolio/core/state/developer_mode_provider.dart';
 import 'package:portfolio/core/state/theme_mode_provider.dart';
 import 'package:portfolio/core/theme/app_spacing.dart';
 import 'package:portfolio/l10n/app_localizations.dart';
+import 'package:portfolio/shared/layout/app_page.dart';
 import 'package:portfolio/shared/layout/inspectable.dart';
 import 'package:portfolio/shared/layout/inspector_panel.dart';
 import 'package:portfolio/shared/layout/locale_transition_host.dart';
+import 'package:portfolio/shared/layout/transition_region.dart';
 import 'package:portfolio/shared/widgets/app_navbar.dart';
 import 'package:portfolio/shared/widgets/brand_logo.dart';
 import 'package:portfolio/shared/widgets/language_toggle.dart';
@@ -17,10 +19,19 @@ import 'package:portfolio/shared/widgets/language_toggle.dart';
 /// Built once by the router's ShellRoute: navbar and drawer persist while
 /// [child] (the current page) changes underneath.
 class AppShell extends ConsumerStatefulWidget {
-  const AppShell({super.key, required this.location, required this.child});
+  const AppShell({
+    super.key,
+    required this.location,
+    required this.child,
+    this.portal,
+  });
 
   final String location;
   final Widget child;
+
+  /// The way into the other experience, pinned to the bottom left corner
+  /// of the screen (the router passes the Automation page corner).
+  final Widget? portal;
 
   @override
   ConsumerState<AppShell> createState() => _AppShellState();
@@ -157,7 +168,10 @@ class _AppShellState extends ConsumerState<AppShell> {
                     sortKey: const OrdinalSortKey(2),
                     child: NotificationListener<ScrollNotification>(
                       onNotification: _onScroll,
-                      child: _pageBeside(context),
+                      child: TransitionRegion(
+                        id: TransitionRegionId.content,
+                        child: _pageBeside(context),
+                      ),
                     ),
                   ),
                 ),
@@ -172,15 +186,29 @@ class _AppShellState extends ConsumerState<AppShell> {
                     sortKey: const OrdinalSortKey(1),
                     container: true,
                     explicitChildNodes: true,
-                    child: AppNavbar(
-                      location: widget.location,
-                      scrolled: _scrolled,
-                      onMenuPressed: () =>
-                          _scaffoldKey.currentState?.openDrawer(),
+                    child: TransitionRegion(
+                      id: TransitionRegionId.header,
+                      child: AppNavbar(
+                        location: widget.location,
+                        scrolled: _scrolled,
+                        onMenuPressed: () =>
+                            _scaffoldKey.currentState?.openDrawer(),
+                      ),
                     ),
                   ),
                 ),
               ),
+              // The page corner into Automation (bottom right holds
+              // scroll-to-top), above the page.
+              if (widget.portal case final portal?)
+                Positioned(
+                  left: 0,
+                  bottom: 0,
+                  child: FocusTraversalOrder(
+                    order: const NumericFocusOrder(3),
+                    child: portal,
+                  ),
+                ),
               // Last child, so adding it never remounts the page.
               if (inspecting) const Positioned.fill(child: InspectorLayer()),
             ],
@@ -205,6 +233,7 @@ class _AppDrawer extends ConsumerWidget {
       selectedIndex: index < 0 ? null : index,
       onDestinationSelected: (i) {
         Navigator.pop(context);
+        AppPage.scrollToTop();
         context.go(navDestinations[i].path);
       },
       children: [
@@ -217,6 +246,7 @@ class _AppDrawer extends ConsumerWidget {
             child: InkWell(
               onTap: () {
                 Navigator.pop(context);
+                AppPage.scrollToTop();
                 context.go(AppRoutes.home);
               },
               child: const Padding(

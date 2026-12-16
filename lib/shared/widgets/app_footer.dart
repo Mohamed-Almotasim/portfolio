@@ -52,7 +52,7 @@ class AppFooter extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.s16),
             Text(
-              l10n.footerColophon('${DateTime.now().year}', profile.name),
+              l10n.footerColophon('2026', profile.name),
               style: mute,
             ),
           ],

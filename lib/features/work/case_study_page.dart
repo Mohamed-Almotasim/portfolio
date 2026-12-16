@@ -42,7 +42,12 @@ class CaseStudyPage extends ConsumerWidget {
         (l10n.csApproach, study.solution),
         (l10n.csResult, study.result),
       ].indexed)
-        _NumberedBlock(number: i + 1, title: title, body: body),
+        _NumberedBlock(
+          number: i + 1,
+          title: title,
+          body: body,
+          topSpacing: wide ? AppSpacing.s64 : AppSpacing.s32,
+        ),
     ];
 
     return AppPage(
@@ -195,11 +200,13 @@ class _NumberedBlock extends StatelessWidget {
     required this.number,
     required this.title,
     required this.body,
+    required this.topSpacing,
   });
 
   final int number;
   final String title;
   final String body;
+  final double topSpacing;
 
   @override
   Widget build(BuildContext context) {
@@ -231,7 +238,7 @@ class _NumberedBlock extends StatelessWidget {
     return Inspectable(
       label: title,
       child: Padding(
-        padding: const EdgeInsets.only(top: AppSpacing.s64),
+        padding: EdgeInsets.only(top: topSpacing),
         child: Container(
           padding: const EdgeInsets.only(top: AppSpacing.s24),
           decoration: BoxDecoration(

@@ -350,6 +350,96 @@ abstract class AppLocalizations {
   /// **'Show {title} on the phone'**
   String showOnPhone(String title);
 
+  /// No description provided for @shopBaseApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Base app'**
+  String get shopBaseApp;
+
+  /// No description provided for @shopAutomate.
+  ///
+  /// In en, this message translates to:
+  /// **'⚙ Automate'**
+  String get shopAutomate;
+
+  /// No description provided for @shopLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'LOW STOCK'**
+  String get shopLowStock;
+
+  /// No description provided for @shopLowStockDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp warning before you run out'**
+  String get shopLowStockDescription;
+
+  /// No description provided for @shopDailyReport.
+  ///
+  /// In en, this message translates to:
+  /// **'DAILY REPORT'**
+  String get shopDailyReport;
+
+  /// No description provided for @shopDailyReportDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales summary sent to you every night'**
+  String get shopDailyReportDescription;
+
+  /// No description provided for @shopReorder.
+  ///
+  /// In en, this message translates to:
+  /// **'REORDER'**
+  String get shopReorder;
+
+  /// No description provided for @shopReorderDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier reminder when stock runs low'**
+  String get shopReorderDescription;
+
+  /// No description provided for @shopAutomationBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Automation add-on, scoped and priced separately.'**
+  String get shopAutomationBadge;
+
+  /// No description provided for @attendLateArrival.
+  ///
+  /// In en, this message translates to:
+  /// **'LATE ARRIVAL'**
+  String get attendLateArrival;
+
+  /// No description provided for @attendLateArrivalDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Instant alert when someone checks in late'**
+  String get attendLateArrivalDescription;
+
+  /// No description provided for @attendDailyReport.
+  ///
+  /// In en, this message translates to:
+  /// **'DAILY REPORT'**
+  String get attendDailyReport;
+
+  /// No description provided for @attendDailyReportDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance summary sent to you every evening'**
+  String get attendDailyReportDescription;
+
+  /// No description provided for @attendAbsenceAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'ABSENCE ALERT'**
+  String get attendAbsenceAlert;
+
+  /// No description provided for @attendAbsenceAlertDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Manager notified when a check-in is missed'**
+  String get attendAbsenceAlertDescription;
+
   /// No description provided for @video.
   ///
   /// In en, this message translates to:
@@ -793,6 +883,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tell me what you\'re building and where you\'re stuck. I\'ll reply with how I\'d approach it and what it would take.'**
   String get ctLead;
+
+  /// No description provided for @ctStartingPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects typically start at \$100 — see Fiverr for packages.'**
+  String get ctStartingPrice;
+
+  /// No description provided for @ctFiverrPackages.
+  ///
+  /// In en, this message translates to:
+  /// **'See Fiverr packages'**
+  String get ctFiverrPackages;
 
   /// No description provided for @ctQuestions.
   ///

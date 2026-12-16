@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:portfolio/core/theme/app_spacing.dart';
 import 'package:portfolio/l10n/app_localizations.dart';
 import 'package:portfolio/shared/layout/locale_transition_host.dart';
 
@@ -20,25 +19,45 @@ Text languageLabel(BuildContext context) => Text(
   ),
 );
 
-/// Navbar button that switches between English and Arabic through the
-/// [LocaleTransitionHost]. Disabled while the transition runs.
+/// The navbar's language key: the other language's first letter (ع, or
+/// EN from Arabic), its full name in the tooltip and for screen readers.
+/// Switches through the [LocaleTransitionHost]; disabled while it runs.
 class LanguageToggle extends StatelessWidget {
   const LanguageToggle({super.key});
 
   @override
   Widget build(BuildContext context) {
     final host = LocaleTransitionHost.of(context);
+    final toArabic = otherLocale(context).languageCode == 'ar';
+    final name = AppLocalizations.of(context).switchLanguage;
     return ValueListenableBuilder(
       valueListenable: host.running,
-      builder: (context, running, _) => TextButton(
-        onPressed: running
-            ? null
-            : () => host.switchLocale(otherLocale(context)),
-        style: TextButton.styleFrom(
-          foregroundColor: Theme.of(context).colorScheme.onSurface,
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12),
+      builder: (context, running, _) => Tooltip(
+        message: name,
+        child: Semantics(
+          label: name,
+          button: true,
+          excludeSemantics: true,
+          child: TextButton(
+            onPressed: running
+                ? null
+                : () => host.switchLocale(otherLocale(context)),
+            style: TextButton.styleFrom(
+              foregroundColor: Theme.of(context).colorScheme.onSurface,
+              minimumSize: const Size(48, 48),
+              padding: EdgeInsets.zero,
+              shape: const CircleBorder(),
+            ),
+            child: Text(
+              toArabic ? 'ع' : 'EN',
+              style: GoogleFonts.ibmPlexSansArabic(
+                textStyle: Theme.of(context).textTheme.titleMedium,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0,
+              ),
+            ),
+          ),
         ),
-        child: languageLabel(context),
       ),
     );
   }

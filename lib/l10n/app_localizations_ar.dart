@@ -142,6 +142,52 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get shopBaseApp => 'التطبيق الأساسي';
+
+  @override
+  String get shopAutomate => '⚙ أتمتة';
+
+  @override
+  String get shopLowStock => 'مخزون منخفض';
+
+  @override
+  String get shopLowStockDescription => 'تحذير عبر واتساب قبل نفاد المخزون';
+
+  @override
+  String get shopDailyReport => 'تقرير يومي';
+
+  @override
+  String get shopDailyReportDescription => 'ملخص المبيعات يُرسل إليك كل ليلة';
+
+  @override
+  String get shopReorder => 'إعادة الطلب';
+
+  @override
+  String get shopReorderDescription => 'تذكير للمورد عند انخفاض المخزون';
+
+  @override
+  String get shopAutomationBadge => 'إضافة الأتمتة منفصلة في النطاق والسعر.';
+
+  @override
+  String get attendLateArrival => 'تأخر في الحضور';
+
+  @override
+  String get attendLateArrivalDescription => 'تنبيه فوري عند تسجيل حضور متأخر';
+
+  @override
+  String get attendDailyReport => 'تقرير يومي';
+
+  @override
+  String get attendDailyReportDescription => 'ملخص الحضور يُرسل إليك كل مساء';
+
+  @override
+  String get attendAbsenceAlert => 'تنبيه غياب';
+
+  @override
+  String get attendAbsenceAlertDescription =>
+      'إشعار للمدير عند فوات موعد الحضور';
+
+  @override
   String get video => 'فيديو';
 
   @override
@@ -378,6 +424,13 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get ctLead =>
       'أخبرني بما تبنيه وأين توقفت. سأرد عليك بطريقة تعاملي مع المشروع وما يتطلبه.';
+
+  @override
+  String get ctStartingPrice =>
+      'تبدأ المشاريع عادةً من 100 دولار — راجع باقات Fiverr.';
+
+  @override
+  String get ctFiverrPackages => 'باقات Fiverr';
 
   @override
   String get ctQuestions => 'أسئلة';

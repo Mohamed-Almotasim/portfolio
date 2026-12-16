@@ -94,9 +94,10 @@ void main() {
     WidgetTester tester,
     Set<String> assets, {
     bool fail = false,
+    Size size = _size,
   }) => pumpApp(
     tester,
-    size: _size,
+    size: size,
     overrides: media(assets, fail: fail),
   );
 
@@ -129,6 +130,52 @@ void main() {
     await tester.pump(const Duration(milliseconds: 2600));
     expect(inBench(find.textContaining('Fig. 2 · ')), findsOneWidget);
     expect(videos, isEmpty);
+  });
+
+  testWidgets('Dukkan: Automate reserves the schematic and reverses cleanly', (
+    tester,
+  ) async {
+    await pumpBench(tester, _dukkanShots, size: const Size(948, 1800));
+    final phoneBefore = tester.getRect(find.byType(ProjectPhone));
+
+    expect(find.text('Base app'), findsOneWidget);
+    expect(find.text('⚙ Automate'), findsOneWidget);
+    expect(find.text('LOW STOCK'), findsNothing);
+
+    await tester.tap(find.byKey(const Key('shop-automate-option')));
+    await settle(tester);
+
+    expect(find.text('LOW STOCK'), findsOneWidget);
+    expect(find.text('DAILY REPORT'), findsOneWidget);
+    expect(find.text('REORDER'), findsOneWidget);
+    expect(
+      find.text('Automation add-on, scoped and priced separately.'),
+      findsOneWidget,
+    );
+    final phoneInAutomate = tester.getRect(find.byType(ProjectPhone));
+    final lowStock = tester.getRect(inBench(find.text('LOW STOCK')).first);
+    expect(lowStock.left, greaterThanOrEqualTo(phoneInAutomate.right));
+
+    await tester.tap(find.byKey(const Key('shop-base-option')));
+    await settle(tester);
+    expect(find.text('LOW STOCK'), findsNothing);
+    expect(tester.getRect(find.byType(ProjectPhone)), phoneBefore);
+    expect(
+      find.text('Automation add-on, scoped and priced separately.'),
+      findsNothing,
+    );
+  });
+
+  testWidgets('Dukkan: 390px layout stacks without overlapping the phone', (
+    tester,
+  ) async {
+    await pumpBench(tester, _dukkanShots, size: const Size(390, 1800));
+    await tester.tap(find.byKey(const Key('shop-automate-option')));
+    await settle(tester);
+
+    final phone = tester.getRect(find.byType(ProjectPhone));
+    final schematic = tester.getRect(inBench(find.text('LOW STOCK')).first);
+    expect(schematic.top, greaterThan(phone.bottom));
   });
 
   testWidgets('full media: the video plays, the next one is preloaded', (

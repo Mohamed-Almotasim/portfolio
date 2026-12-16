@@ -126,5 +126,20 @@ void main() {
         AppRoutes.caseStudy(caseStudies[1].slug),
       );
     });
+
+    testWidgets('next project resets the new case study to the top', (
+      tester,
+    ) async {
+      final router = await pumpApp(tester, path: AppRoutes.caseStudy('dukkan'));
+      final next = find.text('Recall →');
+      await tester.ensureVisible(next);
+      await tester.tap(next);
+      await settle(tester);
+      expect(router.state.uri.path, AppRoutes.caseStudy('recall'));
+      final scroll = tester.widget<SingleChildScrollView>(
+        find.byType(SingleChildScrollView),
+      );
+      expect(scroll.controller!.offset, 0);
+    });
   });
 }

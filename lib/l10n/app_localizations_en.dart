@@ -143,6 +143,56 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get shopBaseApp => 'Base app';
+
+  @override
+  String get shopAutomate => '⚙ Automate';
+
+  @override
+  String get shopLowStock => 'LOW STOCK';
+
+  @override
+  String get shopLowStockDescription => 'WhatsApp warning before you run out';
+
+  @override
+  String get shopDailyReport => 'DAILY REPORT';
+
+  @override
+  String get shopDailyReportDescription =>
+      'Sales summary sent to you every night';
+
+  @override
+  String get shopReorder => 'REORDER';
+
+  @override
+  String get shopReorderDescription => 'Supplier reminder when stock runs low';
+
+  @override
+  String get shopAutomationBadge =>
+      'Automation add-on, scoped and priced separately.';
+
+  @override
+  String get attendLateArrival => 'LATE ARRIVAL';
+
+  @override
+  String get attendLateArrivalDescription =>
+      'Instant alert when someone checks in late';
+
+  @override
+  String get attendDailyReport => 'DAILY REPORT';
+
+  @override
+  String get attendDailyReportDescription =>
+      'Attendance summary sent to you every evening';
+
+  @override
+  String get attendAbsenceAlert => 'ABSENCE ALERT';
+
+  @override
+  String get attendAbsenceAlertDescription =>
+      'Manager notified when a check-in is missed';
+
+  @override
   String get video => 'Video';
 
   @override
@@ -379,6 +429,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ctLead =>
       'Tell me what you\'re building and where you\'re stuck. I\'ll reply with how I\'d approach it and what it would take.';
+
+  @override
+  String get ctStartingPrice =>
+      'Projects typically start at \$100 — see Fiverr for packages.';
+
+  @override
+  String get ctFiverrPackages => 'See Fiverr packages';
 
   @override
   String get ctQuestions => 'Questions';

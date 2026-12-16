@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:portfolio/core/state/locale_provider.dart';
 import 'package:portfolio/shared/layout/locale_transition_host.dart';
+import 'package:portfolio/shared/layout/snapshot_transition.dart';
 import 'package:portfolio/shared/widgets/language_toggle.dart';
 
 import 'helpers/pump_app.dart';
@@ -23,10 +24,10 @@ void main() {
     final host = tester.state<LocaleTransitionHostState>(
       find.byType(LocaleTransitionHost),
     );
-    Finder overlay() => find.byWidgetPredicate(
-      (w) =>
-          w is CustomPaint && '${w.painter.runtimeType}' == '_SnapshotPainter',
+    final lifecycle = tester.state<SnapshotTransitionHostState>(
+      find.byType(SnapshotTransitionHost),
     );
+    Finder overlay() => find.byKey(SnapshotTransitionHost.overlayKey);
 
     host.switchLocale(const Locale('ar'));
     expect(host.running.value, isTrue);
@@ -35,13 +36,51 @@ void main() {
     host.switchLocale(const Locale('en'));
     await tester.pump(const Duration(milliseconds: 700));
     expect(overlay(), findsOneWidget, reason: 'dust is mid-flight');
+    final dust = lifecycle.effect! as DustEffect;
+    expect(dust.rtl, isTrue, reason: 'sweeps from the Arabic reading edge');
+    expect(dust.duration, const Duration(milliseconds: 4400));
     expect(tester.takeException(), isNull);
 
     await tester.pump(const Duration(seconds: 5)); // outlasts the 4.4 s dust
     await tester.pump();
     expect(host.running.value, isFalse);
     expect(overlay(), findsNothing, reason: 'the snapshot is gone');
+    expect(lifecycle.effect, isNull);
     expect(got, [const Locale('ar')]);
+  });
+
+  testWidgets('host: reduced motion crossfades instead of dust', (
+    tester,
+  ) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    final got = <Locale>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: const Scaffold(body: Text('page')),
+        builder: (context, child) =>
+            LocaleTransitionHost(onLocaleChanged: got.add, child: child!),
+      ),
+    );
+    final host = tester.state<LocaleTransitionHostState>(
+      find.byType(LocaleTransitionHost),
+    );
+    host.switchLocale(const Locale('ar'));
+    await tester.pump();
+    await tester.pump(); // builds the overlay and starts the clock
+    expect(got, [const Locale('ar')]);
+    final lifecycle = tester.state<SnapshotTransitionHostState>(
+      find.byType(SnapshotTransitionHost),
+    );
+    expect(lifecycle.effect, isA<CrossfadeEffect>());
+    expect(
+      (lifecycle.effect! as CrossfadeEffect).duration,
+      const Duration(milliseconds: 250),
+    );
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(host.running.value, isFalse);
+    expect(lifecycle.effect, isNull);
   });
 
   // A heading only the Arabic page shows, per route.
@@ -139,7 +178,11 @@ void main() {
         Directionality.of(tester.element(find.text('أعمال مختارة'))),
         TextDirection.rtl,
       );
-      if (size.width >= 1024) expect(find.text('English'), findsOneWidget);
+      // The bar's language key now shows EN, with "English" as its name.
+      if (size.width >= 1024) {
+        expect(find.text('EN'), findsOneWidget);
+        expect(find.byTooltip('English'), findsOneWidget);
+      }
     });
   }
 }

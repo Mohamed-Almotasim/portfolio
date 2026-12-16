@@ -8,6 +8,7 @@ import 'package:portfolio/features/landing/widgets/project_bench.dart';
 import 'package:portfolio/features/playground/specimens/one_codebase.dart';
 import 'package:portfolio/l10n/app_localizations.dart';
 import 'package:portfolio/shared/layout/app_page.dart';
+import 'package:portfolio/shared/layout/transition_region.dart';
 import 'package:portfolio/shared/widgets/animated_section.dart';
 import 'package:portfolio/shared/widgets/app_section.dart';
 
@@ -22,7 +23,10 @@ class LandingPage extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const HeroSection(),
+          const TransitionRegion(
+            id: TransitionRegionId.hero,
+            child: HeroSection(),
+          ),
           AppSection(
             number: '01',
             title: l10n.sectionSelectedWork,
@@ -30,7 +34,7 @@ class LandingPage extends StatelessWidget {
             inspectNote:
                 'Sheet 01, the bench: the register picks what the phone plays. '
                 'On phones the "All work" link drops below the list.',
-            inspectSource: 'lib/features/landing/landing_page.dart:26',
+            inspectSource: 'lib/features/landing/landing_page.dart:30',
             action: ArrowLink(
               label: l10n.allWork,
               onPressed: () => context.go(AppRoutes.work),

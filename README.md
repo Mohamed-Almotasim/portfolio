@@ -2,7 +2,7 @@
 
 A production-grade Flutter **web** portfolio: case studies, live app demos running in the page, and a **developer mode** that shows the real source behind every component.
 
-**Live site:** _coming soon_ <!-- TODO(me): https://your-domain.dev -->
+**Live site:** https://mohamed-almotasim.github.io/portfolio/
 
 <!-- Regenerate: SHOT_DIR=docs SHOT_PATHS=/ SHOT_W=1280 SHOT_H=800 flutter test test/tool/screenshots_test.dart, then rename docs/home_1280_dark.png to docs/screenshot.png. -->
 ![Landing page](docs/screenshot.png)
