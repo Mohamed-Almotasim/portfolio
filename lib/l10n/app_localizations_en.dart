@@ -408,6 +408,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'A Flutter web app, top to bottom. Switch on Inspect to see the layout of any page.';
 
   @override
+  String get abCertificate =>
+      'Google Play Store Listing Certificate — Google Play Academy, 2026.';
+
+  @override
   String get abImportNote =>
       'Read top to bottom: what you see, what it is built from, what it stands on.';
 

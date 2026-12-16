@@ -150,7 +150,7 @@ class _ProjectBenchState extends ConsumerState<ProjectBench> {
       note:
           'Every row keeps the same height whether active or not; the action '
           'fades in place and the progress line has its own 2px slot.',
-      source: 'lib/features/landing/widgets/project_bench.dart:147',
+      source: 'lib/features/landing/widgets/project_bench.dart:148',
       tokens: const ['AppDecorations.ruleStrong', 'AppSpacing.s16'],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -271,7 +271,7 @@ class _ProjectBenchState extends ConsumerState<ProjectBench> {
       note:
           'Hover, touch or focus holds auto-advance; it resumes after 5s of '
           'quiet. Off-screen or in a hidden tab, playback pauses.',
-      source: 'lib/features/landing/widgets/project_bench.dart:262',
+      source: 'lib/features/landing/widgets/project_bench.dart:269',
       tokens: const ['AppBreakpoints.tablet', 'AppSpacing.s48'],
       child: Focus(
         canRequestFocus: false,
@@ -444,8 +444,7 @@ class _ShopPhoneFrameState extends State<_ShopPhoneFrame>
   }
 
   void _measure() {
-    final frameBox =
-        _frameKey.currentContext?.findRenderObject() as RenderBox?;
+    final frameBox = _frameKey.currentContext?.findRenderObject() as RenderBox?;
     final deviceBox =
         widget.deviceKey.currentContext?.findRenderObject() as RenderBox?;
     if (frameBox == null ||
@@ -590,7 +589,6 @@ class _ShopPhoneFrameState extends State<_ShopPhoneFrame>
         final estHeight = _bezelHeight ?? ((vh * 0.7) * _phoneScale);
         final y0 = estTop + estHeight * 0.20;
         final y1 = estTop + estHeight * 0.50;
-        final y2 = estTop + estHeight * 0.80;
         final slotGap = math.max(84.0, y1 - y0);
         // Dot center sits 8px below the top of a node row (4px top pad + 4px radius).
         final laneTopSpacer = math.max(0.0, y0 - 8.0);
@@ -763,10 +761,7 @@ class _LaneNode extends StatelessWidget {
                 style: text.labelSmall?.copyWith(color: deco.accentText),
               ),
               const SizedBox(height: AppSpacing.s4),
-              Text(
-                description,
-                style: text.bodySmall?.copyWith(height: 1.35),
-              ),
+              Text(description, style: text.bodySmall?.copyWith(height: 1.35)),
             ],
           ),
         ),
@@ -801,11 +796,7 @@ class _MobileAutomationNode extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            width: 1,
-            height: isFirst ? 14 : 8,
-            color: deco.accent,
-          ),
+          Container(width: 1, height: isFirst ? 14 : 8, color: deco.accent),
           Container(
             width: 8,
             height: 8,
@@ -814,12 +805,7 @@ class _MobileAutomationNode extends StatelessWidget {
               shape: BoxShape.circle,
             ),
           ),
-          if (!isLast)
-            Container(
-              width: 1,
-              height: 20,
-              color: deco.accent,
-            ),
+          if (!isLast) Container(width: 1, height: 20, color: deco.accent),
         ],
       ),
     );
@@ -1071,17 +1057,26 @@ class _Columns extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.baseline,
-      textBaseline: TextBaseline.alphabetic,
-      children: [
-        SizedBox(width: 48, child: no),
-        Expanded(child: name),
-        const SizedBox(width: AppSpacing.s16),
-        SizedBox(width: 152, child: type),
-        const SizedBox(width: AppSpacing.s16),
-        SizedBox(width: 72, child: year),
-      ],
+    return LayoutBuilder(
+      builder: (context, c) {
+        final tight = c.maxWidth < 420;
+        final noW = tight ? 32.0 : 48.0;
+        final typeW = tight ? 112.0 : 152.0;
+        final yearW = tight ? 44.0 : 72.0;
+        final gap = tight ? AppSpacing.s8 : AppSpacing.s16;
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.baseline,
+          textBaseline: TextBaseline.alphabetic,
+          children: [
+            SizedBox(width: noW, child: no),
+            Expanded(child: name),
+            SizedBox(width: gap),
+            SizedBox(width: typeW, child: type),
+            SizedBox(width: gap),
+            SizedBox(width: yearW, child: year),
+          ],
+        );
+      },
     );
   }
 }
@@ -1140,37 +1135,49 @@ class _BenchRow extends StatelessWidget {
                   ),
                   name: Text(
                     study.title,
+                    maxLines: 1,
+                    softWrap: false,
+                    overflow: TextOverflow.fade,
                     style: text.titleMedium,
                     semanticsLabel: l10n.showOnPhone(study.title),
                   ),
-                  type: Text(study.type, style: mono),
+                  type: Text(
+                    study.type,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: mono,
+                  ),
                   year: Text(study.yearLabel, style: mono),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsetsDirectional.only(
-                  start: 48 + AppSpacing.s4,
-                ),
-                child: Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: AnimatedOpacity(
-                    opacity: active ? 1 : 0,
-                    duration: fade,
-                    child: IgnorePointer(
-                      ignoring: !active,
-                      child: ExcludeFocus(
-                        excluding: !active,
-                        child: ExcludeSemantics(
+              LayoutBuilder(
+                builder: (context, c) => Padding(
+                  padding: EdgeInsetsDirectional.only(
+                    start: (c.maxWidth < 420 ? 32 : 48) + AppSpacing.s4,
+                  ),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: AnimatedOpacity(
+                      opacity: active ? 1 : 0,
+                      duration: fade,
+                      child: IgnorePointer(
+                        ignoring: !active,
+                        child: ExcludeFocus(
                           excluding: !active,
-                          child: TextButton(
-                            onPressed: () =>
-                                context.go(AppRoutes.caseStudy(study.slug)),
-                            style: TextButton.styleFrom(
-                              padding: EdgeInsets.zero,
-                            ),
-                            child: Text(
-                              '${l10n.openCaseStudy} ${directionalArrow(context)}',
-                              semanticsLabel: l10n.openCaseStudyOf(study.title),
+                          child: ExcludeSemantics(
+                            excluding: !active,
+                            child: TextButton(
+                              onPressed: () =>
+                                  context.go(AppRoutes.caseStudy(study.slug)),
+                              style: TextButton.styleFrom(
+                                padding: EdgeInsets.zero,
+                              ),
+                              child: Text(
+                                '${l10n.openCaseStudy} ${directionalArrow(context)}',
+                                semanticsLabel: l10n.openCaseStudyOf(
+                                  study.title,
+                                ),
+                              ),
                             ),
                           ),
                         ),

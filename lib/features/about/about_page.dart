@@ -161,27 +161,37 @@ class _Facts extends ConsumerWidget {
             horizontal: BorderSide(color: deco.ruleStrong),
           ),
         ),
-        child: Wrap(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            for (final (label, value) in facts)
-              Container(
-                width: 260,
-                padding: const EdgeInsetsDirectional.only(
-                  top: AppSpacing.s12,
-                  end: AppSpacing.s24,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      label,
-                      style: text.labelSmall?.copyWith(color: deco.inkMute),
+            Wrap(
+              children: [
+                for (final (label, value) in facts)
+                  Container(
+                    width: 260,
+                    padding: const EdgeInsetsDirectional.only(
+                      top: AppSpacing.s12,
+                      end: AppSpacing.s24,
                     ),
-                    const SizedBox(height: AppSpacing.s4),
-                    Text(value, style: text.labelLarge),
-                  ],
-                ),
-              ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          label,
+                          style: text.labelSmall?.copyWith(color: deco.inkMute),
+                        ),
+                        const SizedBox(height: AppSpacing.s4),
+                        Text(value, style: text.labelLarge),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.s12),
+            Text(
+              l10n.abCertificate,
+              style: text.labelMedium?.copyWith(color: deco.inkMute),
+            ),
           ],
         ),
       ),

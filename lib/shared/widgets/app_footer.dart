@@ -51,10 +51,7 @@ class AppFooter extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: AppSpacing.s16),
-            Text(
-              l10n.footerColophon('2026', profile.name),
-              style: mute,
-            ),
+            Text(l10n.footerColophon('2026', profile.name), style: mute),
           ],
         ),
       ),

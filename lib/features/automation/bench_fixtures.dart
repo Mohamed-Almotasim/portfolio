@@ -364,6 +364,7 @@ class PageCorner extends StatefulWidget {
     this.rest = 72,
     this.peeled = 96,
     this.restOpacity = 1,
+    this.compactTab = false,
     this.rtl,
   });
 
@@ -391,6 +392,10 @@ class PageCorner extends StatefulWidget {
   /// Artwork opacity at rest; the label stays legible over the page.
   final double restOpacity;
 
+  /// When true, collapses the corner to a compact bottom-edge dog-ear label
+  /// tab so it never occludes content above it.
+  final bool compactTab;
+
   /// Mirrored for the bottom right corner; defaults to the text direction.
   final bool? rtl;
 
@@ -407,6 +412,88 @@ class _PageCornerState extends State<PageCorner> {
     final rtl = widget.rtl ?? Directionality.of(context) == TextDirection.rtl;
     final reduced = MediaQuery.disableAnimationsOf(context);
     final label = widget.semanticLabel;
+    if (widget.compactTab) {
+      return TweenAnimationBuilder<double>(
+        tween: Tween(end: _hot || _focus ? widget.peeled : widget.rest),
+        duration: reduced ? Duration.zero : const Duration(milliseconds: 220),
+        curve: Curves.easeOutCubic,
+        builder: (_, h, _) => Semantics(
+          container: true,
+          button: true,
+          label: label,
+          onTap: widget.onPressed,
+          excludeSemantics: true,
+          child: ClipPath(
+            clipper: _CornerTabHitClipper(rtl: rtl),
+            child: Material(
+              type: MaterialType.transparency,
+              child: InkWell(
+                key: const Key('page-corner-control'),
+                onTap: widget.onPressed,
+                onHover: (v) => setState(() => _hot = v),
+                onFocusChange: (f) => setState(() => _focus = f),
+                splashFactory: NoSplash.splashFactory,
+                overlayColor: WidgetStatePropertyAll(
+                  widget.flap.withValues(alpha: 0),
+                ),
+                child: SizedBox(
+                  height: h,
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      Positioned.fill(
+                        child: IgnorePointer(
+                          child: AnimatedOpacity(
+                            key: const Key('page-corner-artwork'),
+                            opacity: _hot || _focus ? 1 : widget.restOpacity,
+                            duration: reduced
+                                ? Duration.zero
+                                : const Duration(milliseconds: 160),
+                            child: CustomPaint(
+                              painter: _CornerTabPainter(
+                                paper: widget.paper,
+                                ink: widget.ink,
+                                ember: widget.ember,
+                                flap: widget.flap,
+                                shadow: widget.shadow,
+                                focus: _focus ? widget.focus : null,
+                                rtl: rtl,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          rtl ? 22 : 12,
+                          6,
+                          rtl ? 12 : 22,
+                          8,
+                        ),
+                        child: Center(
+                          widthFactor: 1,
+                          child: Text(
+                            widget.label,
+                            maxLines: 1,
+                            softWrap: false,
+                            textDirection: Directionality.of(context),
+                            style: GoogleFonts.ibmPlexMono(
+                              color: widget.ink,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                            ).copyWith(fontFamilyFallback: _arabicFallback),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     return TweenAnimationBuilder<double>(
       tween: Tween(end: _hot || _focus ? widget.peeled : widget.rest),
       duration: reduced ? Duration.zero : const Duration(milliseconds: 220),
@@ -465,40 +552,29 @@ class _PageCornerState extends State<PageCorner> {
             Positioned.fill(
               child: ClipPath(
                 clipper: _CornerHitClipper(rtl: rtl),
-                child: Stack(
-                  children: [
-                    Positioned(
-                      left: rtl ? null : 12,
-                      right: rtl ? 12 : null,
-                      bottom: 12,
-                      width: s - 20,
-                      height: 28,
-                      child: Semantics(
-                        container: true,
-                        button: true,
-                        label: label,
-                        onTap: widget.onPressed,
-                        excludeSemantics: true,
-                        child: Material(
-                          type: MaterialType.transparency,
-                          child: InkWell(
-                            key: const Key('page-corner-control'),
-                            onTap: widget.onPressed,
-                            onHover: (h) => setState(() => _hot = h),
-                            onFocusChange: (f) => setState(() => _focus = f),
-                            splashFactory: NoSplash.splashFactory,
-                            overlayColor: WidgetStatePropertyAll(
-                              widget.flap.withValues(alpha: 0),
-                            ),
-                            child: const Listener(
-                              behavior: HitTestBehavior.opaque,
-                              child: SizedBox.expand(),
-                            ),
-                          ),
-                        ),
+                child: Semantics(
+                  container: true,
+                  button: true,
+                  label: label,
+                  onTap: widget.onPressed,
+                  excludeSemantics: true,
+                  child: Material(
+                    type: MaterialType.transparency,
+                    child: InkWell(
+                      key: const Key('page-corner-control'),
+                      onTap: widget.onPressed,
+                      onHover: (h) => setState(() => _hot = h),
+                      onFocusChange: (f) => setState(() => _focus = f),
+                      splashFactory: NoSplash.splashFactory,
+                      overlayColor: WidgetStatePropertyAll(
+                        widget.flap.withValues(alpha: 0),
+                      ),
+                      child: const Listener(
+                        behavior: HitTestBehavior.opaque,
+                        child: SizedBox.expand(),
                       ),
                     ),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -507,6 +583,132 @@ class _PageCornerState extends State<PageCorner> {
       ),
     );
   }
+}
+
+class _CornerTabHitClipper extends CustomClipper<Path> {
+  const _CornerTabHitClipper({required this.rtl});
+
+  final bool rtl;
+
+  @override
+  Path getClip(Size size) {
+    const cut = 14.0;
+    final path = Path();
+    if (rtl) {
+      path
+        ..moveTo(cut, 0)
+        ..lineTo(size.width, 0)
+        ..lineTo(size.width, size.height)
+        ..lineTo(0, size.height)
+        ..lineTo(0, cut);
+    } else {
+      path
+        ..moveTo(0, 0)
+        ..lineTo(size.width - cut, 0)
+        ..lineTo(size.width, cut)
+        ..lineTo(size.width, size.height)
+        ..lineTo(0, size.height);
+    }
+    return path..close();
+  }
+
+  @override
+  bool shouldReclip(_CornerTabHitClipper oldClipper) => oldClipper.rtl != rtl;
+}
+
+class _CornerTabPainter extends CustomPainter {
+  const _CornerTabPainter({
+    required this.paper,
+    required this.ink,
+    required this.ember,
+    required this.flap,
+    required this.shadow,
+    required this.focus,
+    required this.rtl,
+  });
+
+  final Color paper;
+  final Color ink;
+  final Color ember;
+  final Color flap;
+  final Color shadow;
+  final Color? focus;
+  final bool rtl;
+
+  @override
+  void paint(Canvas canvas, Size box) {
+    canvas.save();
+    if (rtl) {
+      canvas
+        ..translate(box.width, 0)
+        ..scale(-1, 1);
+    }
+    final w = box.width;
+    final h = box.height;
+    const cut = 14.0;
+    final tab = Path()
+      ..moveTo(0, 0)
+      ..lineTo(w - cut, 0)
+      ..lineTo(w, cut)
+      ..lineTo(w, h)
+      ..lineTo(0, h)
+      ..close();
+    canvas
+      ..drawPath(
+        tab.shift(const Offset(2, -1)),
+        Paint()
+          ..color = shadow.withValues(alpha: 0.22)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
+      )
+      ..drawPath(tab, Paint()..color = paper);
+
+    // Subtle ruler line along the bottom edge.
+    final rule = Paint()
+      ..color = ink.withValues(alpha: 0.45)
+      ..strokeWidth = 1;
+    canvas.drawLine(Offset(4, h - 4), Offset(w - 4, h - 4), rule);
+    for (var x = 8.0; x < w - 6; x += 12) {
+      canvas.drawLine(Offset(x, h - 4), Offset(x, h - 7), rule);
+    }
+
+    // Small brass/ember dog-ear fold on the top-right bevel.
+    final dogEar = Path()
+      ..moveTo(w - cut, 0)
+      ..lineTo(w, cut)
+      ..lineTo(w - cut, cut)
+      ..close();
+    canvas
+      ..drawPath(dogEar, Paint()..color = Color.lerp(flap, paper, 0.45)!)
+      ..drawPath(
+        dogEar,
+        Paint()
+          ..color = shadow.withValues(alpha: 0.35)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1,
+      )
+      ..drawRect(Rect.fromLTWH(0, 0, 3, h), Paint()..color = ember);
+
+    if (focus != null) {
+      canvas.drawPath(
+        tab,
+        Paint()
+          ..color = focus!
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2,
+      );
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_CornerTabPainter old) =>
+      old.focus != focus ||
+      old.flap != flap ||
+      old.paper != paper ||
+      old.ink != ink ||
+      old.ember != ember ||
+      old.shadow != shadow ||
+      old.rtl != rtl;
 }
 
 class _CornerHitClipper extends CustomClipper<Path> {

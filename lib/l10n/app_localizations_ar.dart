@@ -403,6 +403,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'تطبيق Flutter للويب من أوله إلى آخره. فعّل وضع الفحص لترى تخطيط أي صفحة.';
 
   @override
+  String get abCertificate =>
+      'شهادة بطاقة بيانات متجر Google Play — أكاديمية Google Play، 2026.';
+
+  @override
   String get abImportNote =>
       'اقرأ من الأعلى إلى الأسفل: ما تراه، ثم ما بُني منه، ثم ما يستند إليه.';
 

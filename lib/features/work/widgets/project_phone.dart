@@ -411,7 +411,7 @@ class _ProjectPhoneState extends ConsumerState<ProjectPhone>
               'One frame for every project: only the screen cross-fades. The '
               'poster paints first and the video fades in over it once '
               'decoded, so a switch never shows a blank frame.',
-          source: 'lib/features/work/widgets/project_phone.dart:404',
+          source: 'lib/features/work/widgets/project_phone.dart:408',
           tokens: const ['AppDecorations.ruleStrong', 'surfaceContainerLow'],
           child: Container(
             key: widget.deviceKey,

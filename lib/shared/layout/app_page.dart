@@ -100,11 +100,11 @@ class _AppPageState extends State<AppPage> {
                 maxWidth: AppSpacing.maxContentWidth,
               ),
               child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: AppSpacing.margin(
-                    MediaQuery.sizeOf(context).width,
-                  ),
-                  vertical: AppSpacing.s24,
+                padding: EdgeInsets.fromLTRB(
+                  AppSpacing.margin(MediaQuery.sizeOf(context).width),
+                  AppSpacing.s24,
+                  AppSpacing.margin(MediaQuery.sizeOf(context).width),
+                  AppSpacing.s64,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

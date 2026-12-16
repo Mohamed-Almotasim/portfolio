@@ -842,6 +842,12 @@ abstract class AppLocalizations {
   /// **'A Flutter web app, top to bottom. Switch on Inspect to see the layout of any page.'**
   String get abBuiltLead;
 
+  /// No description provided for @abCertificate.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play Store Listing Certificate — Google Play Academy, 2026.'**
+  String get abCertificate;
+
   /// No description provided for @abImportNote.
   ///
   /// In en, this message translates to:

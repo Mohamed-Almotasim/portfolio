@@ -30,8 +30,8 @@ void switchExperience(
 class AutomationPortal extends StatelessWidget {
   const AutomationPortal({super.key});
 
-  static const cornerRest = 148.0;
-  static const cornerPeeled = 160.0;
+  static const cornerRest = 36.0;
+  static const cornerPeeled = 40.0;
 
   @override
   Widget build(BuildContext context) {
@@ -55,6 +55,7 @@ class AutomationPortal extends StatelessWidget {
       rest: cornerRest,
       peeled: cornerPeeled,
       restOpacity: 0.72,
+      compactTab: true,
       rtl: false,
       onPressed: () => switchExperience(
         context,

@@ -23,7 +23,7 @@ const profile = Profile(
       'Switch on Inspect to see how this site is put together.',
   location: 'Khartoum, Sudan',
   photo: 'assets/images/profile.jpg',
-  email: 'moalmotasim98@yahoo.com',
+  email: 'moalmotasim98@gmail.com',
   availability: 'Open to freelance projects',
   responseTime: 'Usually within 1–2 hours',
   socials: [

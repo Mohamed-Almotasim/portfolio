@@ -40,7 +40,7 @@ void main() {
       'https://www.linkedin.com/in/mohamed-almotasim-salih-3a712b28a/',
     );
     expect(socials['Fiverr'], 'https://www.fiverr.com/mohamedalmotasi');
-    expect(profile.email, 'moalmotasim98@yahoo.com');
+    expect(profile.email, 'moalmotasim98@gmail.com');
     expect(fiverrProfileUrl, 'https://www.fiverr.com/mohamedalmotasi');
     expect(
       caseStudies.singleWhere((s) => s.slug == 'dukkan').realLinks.single.url,
@@ -80,7 +80,7 @@ void main() {
       'LinkedIn':
           'https://www.linkedin.com/in/mohamed-almotasim-salih-3a712b28a/',
       'Fiverr': 'https://www.fiverr.com/mohamedalmotasi',
-      'Email': 'mailto:moalmotasim98@yahoo.com',
+      'Email': 'mailto:moalmotasim98@gmail.com',
     };
     for (final MapEntry(key: label, value: destination)
         in destinations.entries) {

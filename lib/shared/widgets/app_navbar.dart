@@ -45,7 +45,7 @@ class AppNavbar extends StatelessWidget {
       note:
           'The title block: a plain strip with one strong bottom rule. It '
           'overlays every page, which pads itself by AppNavbar.height.',
-      source: 'lib/shared/widgets/app_navbar.dart:42',
+      source: 'lib/shared/widgets/app_navbar.dart:43',
       tokens: const [
         'AppNavbar.height',
         'AppSpacing.margin',
