@@ -272,11 +272,23 @@ abstract class AppLocalizations {
   /// **'All reviews on Fiverr'**
   String get allReviewsFiverr;
 
+  /// No description provided for @handoffProofTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Handoff & maintainability'**
+  String get handoffProofTitle;
+
   /// No description provided for @sectionHowIWork.
   ///
   /// In en, this message translates to:
   /// **'How I work'**
   String get sectionHowIWork;
+
+  /// No description provided for @pricingHostingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Hosting not included.'**
+  String get pricingHostingNote;
 
   /// No description provided for @sectionTellMe.
   ///
@@ -851,7 +863,7 @@ abstract class AppLocalizations {
   /// No description provided for @abCertificate.
   ///
   /// In en, this message translates to:
-  /// **'Google Play Store Listing Certificate — Google Play Academy, 2026.'**
+  /// **'Google Play Store Listing Certificate (96%, Dec 2026) — Google Play Academy.'**
   String get abCertificate;
 
   /// No description provided for @abImportNote.
@@ -899,7 +911,7 @@ abstract class AppLocalizations {
   /// No description provided for @ctStartingPrice.
   ///
   /// In en, this message translates to:
-  /// **'Projects typically start at \$100 — see Fiverr for packages.'**
+  /// **'Small apps from \$100, custom apps from \$150, automation/AI add-on +\$150 (hosting not included) — see Fiverr for packages.'**
   String get ctStartingPrice;
 
   /// No description provided for @ctFiverrPackages.
@@ -1657,6 +1669,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Problem'**
   String get csProblem;
+
+  /// No description provided for @csConstraint.
+  ///
+  /// In en, this message translates to:
+  /// **'Constraint'**
+  String get csConstraint;
+
+  /// No description provided for @csSolution.
+  ///
+  /// In en, this message translates to:
+  /// **'Solution'**
+  String get csSolution;
 
   /// No description provided for @csApproach.
   ///

@@ -39,7 +39,8 @@ class CaseStudyPage extends ConsumerWidget {
     final sections = [
       for (final (i, (title, body)) in [
         (l10n.csProblem, study.problem),
-        (l10n.csApproach, study.solution),
+        (l10n.csConstraint, study.constraint),
+        (l10n.csSolution, study.solution),
         (l10n.csResult, study.result),
       ].indexed)
         _NumberedBlock(

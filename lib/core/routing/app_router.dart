@@ -7,9 +7,7 @@ import 'package:portfolio/core/content/profile.dart';
 import 'package:portfolio/core/routing/app_routes.dart';
 import 'package:portfolio/core/state/profile_provider.dart';
 import 'package:portfolio/features/about/about_page.dart';
-import 'package:portfolio/features/automation/automation_home_page.dart';
-import 'package:portfolio/features/automation/automation_pages.dart';
-import 'package:portfolio/features/automation/automation_shell.dart';
+import 'package:portfolio/features/automation/automation_lab_loader.dart';
 import 'package:portfolio/features/automation/experience_portal.dart';
 import 'package:portfolio/features/contact/contact_page.dart';
 import 'package:portfolio/features/landing/landing_page.dart';
@@ -100,12 +98,12 @@ GoRouter createRouter({
     // errorBuilder bypasses ShellRoute, so wrap the 404 in the shell here.
     // Unknown /automation/... paths get the Automation shell, the rest Flutter's.
     errorBuilder: (context, state) => isAutomationPath(state.uri.path)
-        ? AutomationShell(
+        ? buildAutomationShell(
             location: state.uri.path,
             child: titled(
               context,
               state.uri.path,
-              AutomationNotFoundPage(path: state.uri.path),
+              buildAutomationNotFound(path: state.uri.path),
             ),
           )
         : AppShell(
@@ -124,12 +122,12 @@ GoRouter createRouter({
       ShellRoute(
         pageBuilder: (context, state, child) => NoTransitionPage(
           key: state.pageKey,
-          child: AutomationShell(location: state.uri.path, child: child),
+          child: buildAutomationShell(location: state.uri.path, child: child),
         ),
         routes: [
           route(
             AppRoutes.automation,
-            (s) => AutomationPage(open: s.uri.queryParameters['open']),
+            (s) => buildAutomationHome(open: s.uri.queryParameters['open']),
           ),
           // The experiment is the Automation home page now; the old
           // playground URL is kept for links that already point at it.
@@ -143,10 +141,7 @@ GoRouter createRouter({
             path: AppRoutes.automationCaseStudies,
             redirect: (_, _) => '${AppRoutes.automation}?open=projects',
           ),
-          route(
-            AppRoutes.automationContact,
-            (_) => const AutomationContactPage(),
-          ),
+          route(AppRoutes.automationContact, (_) => buildAutomationContact()),
         ],
       ),
       ShellRoute(

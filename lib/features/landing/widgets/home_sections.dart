@@ -22,6 +22,10 @@ final serviceOfferingsProvider = Provider<List<ServiceOffering>>(
 final processStepsProvider = Provider<List<ProcessStep>>(
   (ref) => ref.watch(isArabicProvider) ? ar.processSteps : content.processSteps,
 );
+final pricingAnchorsProvider = Provider<List<(String, String)>>(
+  (ref) =>
+      ref.watch(isArabicProvider) ? ar.pricingAnchors : content.pricingAnchors,
+);
 
 /// Services as a numbered list: title and description on the left,
 /// deliverables in mono on the right. No icons, no cards.
@@ -110,9 +114,12 @@ class ProcessLine extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final steps = ref.watch(processStepsProvider);
+    final prices = ref.watch(pricingAnchorsProvider);
+    final profile = ref.watch(profileProvider);
     final text = Theme.of(context).textTheme;
     final deco = AppDecorations.of(context);
     final mute = text.labelMedium?.copyWith(color: deco.inkMute);
+    final l10n = AppLocalizations.of(context);
 
     Widget body(int i, ProcessStep s) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -126,63 +133,107 @@ class ProcessLine extends ConsumerWidget {
     );
     final tick = Container(width: 1, height: 12, color: deco.ruleStrong);
 
+    final pricingStrip = Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.s16),
+      decoration: BoxDecoration(
+        border: Border.symmetric(horizontal: BorderSide(color: deco.rule)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: AppSpacing.s32,
+            runSpacing: AppSpacing.s16,
+            children: [
+              for (final (label, value) in [
+                ...prices,
+                if (profile.responseTime != null)
+                  (l10n.replies, profile.responseTime!),
+              ])
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      label,
+                      style: text.labelSmall?.copyWith(color: deco.inkMute),
+                    ),
+                    const SizedBox(height: AppSpacing.s4),
+                    Text(value, style: text.labelLarge),
+                  ],
+                ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.s12),
+          Text(l10n.pricingHostingNote, style: mute),
+        ],
+      ),
+    );
+
     return Inspectable(
       label: 'ProcessLine',
-      child: LayoutBuilder(
-        builder: (context, c) {
-          if (c.maxWidth < 720) {
-            // Vertical: one continuous line down the left edge.
-            return Container(
-              decoration: BoxDecoration(
-                border: BorderDirectional(
-                  start: BorderSide(color: deco.ruleStrong),
-                ),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  for (final (i, s) in steps.indexed)
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(
-                        start: AppSpacing.s24,
-                        bottom: AppSpacing.s32,
-                      ),
-                      child: body(i, s),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          LayoutBuilder(
+            builder: (context, c) {
+              if (c.maxWidth < 720) {
+                // Vertical: one continuous line down the left edge.
+                return Container(
+                  decoration: BoxDecoration(
+                    border: BorderDirectional(
+                      start: BorderSide(color: deco.ruleStrong),
                     ),
-                ],
-              ),
-            );
-          }
-          // Horizontal: the measuring line, with a tick where each step
-          // starts and one closing the line.
-          return Container(
-            decoration: BoxDecoration(
-              border: Border(top: BorderSide(color: deco.ruleStrong)),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                for (final (i, s) in steps.indexed)
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        tick,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (final (i, s) in steps.indexed)
                         Padding(
                           padding: const EdgeInsetsDirectional.only(
-                            top: AppSpacing.s12,
-                            end: AppSpacing.s32,
+                            start: AppSpacing.s24,
+                            bottom: AppSpacing.s32,
                           ),
                           child: body(i, s),
                         ),
-                      ],
-                    ),
+                    ],
                   ),
-                tick,
-              ],
-            ),
-          );
-        },
+                );
+              }
+              // Horizontal: the measuring line, with a tick where each step
+              // starts and one closing the line.
+              return Container(
+                decoration: BoxDecoration(
+                  border: Border(top: BorderSide(color: deco.ruleStrong)),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final (i, s) in steps.indexed)
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            tick,
+                            Padding(
+                              padding: const EdgeInsetsDirectional.only(
+                                top: AppSpacing.s12,
+                                end: AppSpacing.s32,
+                              ),
+                              child: body(i, s),
+                            ),
+                          ],
+                        ),
+                      ),
+                    tick,
+                  ],
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: AppSpacing.s32),
+          pricingStrip,
+        ],
       ),
     );
   }

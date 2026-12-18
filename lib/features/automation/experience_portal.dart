@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:portfolio/core/routing/app_routes.dart';
 import 'package:portfolio/core/theme/app_decorations.dart';
 import 'package:portfolio/features/automation/automation_copy.dart';
+import 'package:portfolio/features/automation/automation_lab_loader.dart';
 import 'package:portfolio/features/automation/automation_theme.dart';
 import 'package:portfolio/features/automation/bench_fixtures.dart';
 import 'package:portfolio/shared/layout/page_turn_effects.dart';
@@ -57,11 +58,18 @@ class AutomationPortal extends StatelessWidget {
       restOpacity: 0.72,
       compactTab: true,
       rtl: false,
-      onPressed: () => switchExperience(
-        context,
-        AppRoutes.automation,
-        PageRollEffect(back: back, shadow: lab.shadow),
-      ),
+      onPressed: () {
+        final effect = PageRollEffect(back: back, shadow: lab.shadow);
+        if (isAutomationLabLoaded) {
+          switchExperience(context, AppRoutes.automation, effect);
+          return;
+        }
+        loadAutomationLab().then((_) {
+          if (context.mounted) {
+            switchExperience(context, AppRoutes.automation, effect);
+          }
+        });
+      },
     );
   }
 }

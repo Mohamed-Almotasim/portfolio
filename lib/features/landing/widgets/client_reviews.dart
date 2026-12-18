@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:portfolio/core/content/portfolio_content.dart' as content;
+import 'package:portfolio/core/content/portfolio_content_ar.dart' as ar;
 import 'package:portfolio/core/content/testimonial.dart';
+import 'package:portfolio/core/state/locale_provider.dart';
 import 'package:portfolio/core/theme/app_decorations.dart';
 import 'package:portfolio/core/theme/app_spacing.dart';
 import 'package:portfolio/l10n/app_localizations.dart';
@@ -12,9 +14,17 @@ import 'package:portfolio/shared/widgets/app_section.dart';
 final testimonialsProvider = Provider<List<Testimonial>>(
   (ref) => content.testimonials,
 );
+final handoffGuaranteesProvider = Provider<List<String>>(
+  (ref) => ref.watch(isArabicProvider)
+      ? ar.handoffGuarantees
+      : content.handoffGuarantees,
+);
+final trustSignalsProvider = Provider<List<(String, String)>>(
+  (ref) => ref.watch(isArabicProvider) ? ar.trustSignals : content.trustSignals,
+);
 
-/// Client reviews as ruled quote blocks: two columns from tablet up, one on
-/// phones. Each quote keeps its reviewer and country, in mono.
+/// Handoff & maintainability proof strip paired with ruled client reviews:
+/// two quote columns from tablet up, one on phones.
 class ClientReviews extends ConsumerWidget {
   const ClientReviews({super.key});
 
@@ -23,23 +33,107 @@ class ClientReviews extends ConsumerWidget {
     final reviews = ref.watch(testimonialsProvider);
     if (reviews.isEmpty) return const SizedBox.shrink();
 
-    return LayoutBuilder(
-      builder: (context, c) {
-        final columns = c.maxWidth >= 720 ? 2 : 1;
-        const gap = AppSpacing.s48;
-        final itemWidth = (c.maxWidth - gap * (columns - 1)) / columns;
-        return Wrap(
-          spacing: gap,
-          runSpacing: AppSpacing.s32,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const _HandoffProofStrip(),
+        const SizedBox(height: AppSpacing.s32),
+        LayoutBuilder(
+          builder: (context, c) {
+            final columns = c.maxWidth >= 720 ? 2 : 1;
+            const gap = AppSpacing.s48;
+            final itemWidth = (c.maxWidth - gap * (columns - 1)) / columns;
+            return Wrap(
+              spacing: gap,
+              runSpacing: AppSpacing.s32,
+              children: [
+                for (final (i, r) in reviews.indexed)
+                  SizedBox(
+                    width: itemWidth,
+                    child: _Review(review: r, index: i),
+                  ),
+              ],
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+/// Compact ruled spec-sheet strip: verified trust signals and six handoff
+/// guarantees in mono.
+class _HandoffProofStrip extends ConsumerWidget {
+  const _HandoffProofStrip();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final guarantees = ref.watch(handoffGuaranteesProvider);
+    final signals = ref.watch(trustSignalsProvider);
+    final text = Theme.of(context).textTheme;
+    final deco = AppDecorations.of(context);
+    final l10n = AppLocalizations.of(context);
+
+    return Inspectable(
+      label: 'HandoffProofStrip',
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.s16),
+        decoration: BoxDecoration(
+          border: Border.symmetric(
+            horizontal: BorderSide(color: deco.ruleStrong),
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            for (final (i, r) in reviews.indexed)
-              SizedBox(
-                width: itemWidth,
-                child: _Review(review: r, index: i),
+            Wrap(
+              spacing: AppSpacing.s32,
+              runSpacing: AppSpacing.s16,
+              children: [
+                for (final (label, value) in signals)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        label,
+                        style: text.labelSmall?.copyWith(color: deco.inkMute),
+                      ),
+                      const SizedBox(height: AppSpacing.s4),
+                      Text(value, style: text.labelLarge),
+                    ],
+                  ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.s16),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.only(top: AppSpacing.s12),
+              decoration: BoxDecoration(
+                border: Border(top: BorderSide(color: deco.rule)),
               ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.handoffProofTitle,
+                    style: text.labelSmall?.copyWith(color: deco.inkMute),
+                  ),
+                  const SizedBox(height: AppSpacing.s8),
+                  Wrap(
+                    spacing: AppSpacing.s24,
+                    runSpacing: AppSpacing.s8,
+                    children: [
+                      for (final item in guarantees)
+                        Text('· $item', style: text.labelMedium),
+                    ],
+                  ),
+                ],
+              ),
+            ),
           ],
-        );
-      },
+        ),
+      ),
     );
   }
 }

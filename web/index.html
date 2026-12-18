@@ -9,7 +9,7 @@
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
 
   <title>Mohamed Almotasim Salih — Flutter Developer</title>
-  <meta name="description" content="Flutter developer building polished mobile and web apps. Case studies, live demos, and the code behind them.">
+  <meta name="description" content="Flutter developer building apps with automation wired in — order alerts, daily reports, follow-ups that happen on their own. Google Play Store Listing Certificate. Case studies: Dukkan, Attend, Recall.">
   <meta name="theme-color" content="#0E1A22" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
 
@@ -17,13 +17,13 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mohamed-almotasim.github.io/portfolio/">
   <meta property="og:title" content="Mohamed Almotasim Salih — Flutter Developer">
-  <meta property="og:description" content="Flutter developer building polished mobile and web apps.">
+  <meta property="og:description" content="Flutter developer building apps with automation wired in — order alerts, daily reports, follow-ups that happen on their own. Google Play Store Listing Certificate. Case studies: Dukkan, Attend, Recall.">
   <meta property="og:image" content="https://mohamed-almotasim.github.io/portfolio/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Mohamed Almotasim Salih — Flutter Developer">
-  <meta name="twitter:description" content="Flutter developer building polished mobile and web apps.">
+  <meta name="twitter:description" content="Flutter developer building apps with automation wired in — order alerts, daily reports, follow-ups that happen on their own. Google Play Store Listing Certificate. Case studies: Dukkan, Attend, Recall.">
   <meta name="twitter:image" content="https://mohamed-almotasim.github.io/portfolio/og-image.png">
 
   <!-- iOS -->
@@ -35,42 +35,86 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="manifest" href="manifest.json">
 
-  <!-- Startup: the first frame waits on these (main.dart preloadFonts), but
-       Dart would only request them after main.dart.js loads. Fetch them now,
-       in parallel. Keep in sync with assets/google_fonts and preloadFonts. -->
+  <!-- Startup: the first frame waits on these 4 above-the-fold fonts
+       (main.dart preloadAboveFoldFonts); SemiBold and Arabic body weights
+       load right after first frame. -->
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <!-- The app itself. flutter_bootstrap.js would only request it after it
        loads, a full round trip later; this starts it with the page. -->
   <link rel="preload" href="main.dart.js" as="script">
   <link rel="preload" href="assets/AssetManifest.bin.json" as="fetch" crossorigin>
   <link rel="preload" href="assets/assets/google_fonts/IBMPlexSans-Regular.ttf" as="fetch" crossorigin>
-  <link rel="preload" href="assets/assets/google_fonts/IBMPlexSans-SemiBold.ttf" as="fetch" crossorigin>
   <link rel="preload" href="assets/assets/google_fonts/IBMPlexMono-Regular.ttf" as="fetch" crossorigin>
   <link rel="preload" href="assets/assets/google_fonts/IBMPlexMono-Medium.ttf" as="fetch" crossorigin>
   <link rel="preload" href="assets/assets/google_fonts/ArchivoExpanded-SemiBold.ttf" as="fetch" crossorigin>
 
   <style>
-    /* Branded splash shown until Flutter paints its first frame. */
-    html, body { margin: 0; height: 100%; background: #F4F1EA; }
+    /* Branded splash shown instantly until Flutter paints its first frame. */
+    html, body { margin: 0; height: 100%; background: #F4F1EA; color: #16150F; }
     #splash {
       position: fixed; inset: 0; display: grid; place-items: center;
-      background: #F4F1EA; transition: opacity 200ms linear;
+      padding: 24px; background: #F4F1EA; color: #16150F;
+      transition: opacity 200ms linear;
     }
+    #splash .card {
+      width: min(360px, 100%); display: flex; flex-direction: column;
+      align-items: flex-start; gap: 14px;
+      border-top: 1px solid rgba(22, 21, 15, 0.28); padding-top: 20px;
+    }
+    #splash .brand { display: flex; align-items: center; gap: 12px; }
     #splash .mark {
-      width: 56px; height: 56px; border-radius: 0; background: #EB4700;
-      display: grid; place-items: center; color: #16150F;
-      font: 700 22px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+      width: 36px; height: 36px; border-radius: 0; background: #EB4700;
+      display: grid; place-items: center; color: #16150F; flex: none;
+      font: 700 14px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+      letter-spacing: 0.04em;
+    }
+    #splash .name {
+      font: 500 13px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       letter-spacing: 0.02em;
-      animation: pulse 1.2s steps(2, jump-none) infinite;
+    }
+    #splash .headline {
+      margin: 0;
+      font: 600 22px/1.15 system-ui, -apple-system, "Segoe UI", sans-serif;
+      letter-spacing: -0.02em;
+    }
+    #splash .progress {
+      width: 100%; height: 2px; overflow: hidden;
+      background: rgba(22, 21, 15, 0.14);
+    }
+    #splash .bar {
+      width: 42%; height: 100%; background: #EB4700;
+      animation: sweep 1.1s ease-in-out infinite;
     }
     #splash.done { opacity: 0; pointer-events: none; }
-    @keyframes pulse { 50% { opacity: 0.55; } }
-    @media (prefers-reduced-motion: reduce) { #splash .mark { animation: none; } }
-    @media (prefers-color-scheme: dark) { html, body, #splash { background: #0E1A22; } #splash .mark { background: #FF6A2B; color: #0E1A22; } }
+    @keyframes sweep {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(260%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #splash .bar { width: 60%; animation: none; }
+    }
+    @media (prefers-color-scheme: dark) {
+      html, body, #splash { background: #0E1A22; color: #F4F1EA; }
+      #splash .card { border-top-color: rgba(244, 241, 234, 0.26); }
+      #splash .mark { background: #FF6A2B; color: #0E1A22; }
+      #splash .progress { background: rgba(244, 241, 234, 0.16); }
+      #splash .bar { background: #FF6A2B; }
+    }
   </style>
 </head>
 <body>
-  <div id="splash" aria-hidden="true"><div class="mark">MA</div></div>
+  <div id="splash" aria-label="Loading Mohamed Almotasim Salih portfolio">
+    <div class="card">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">MA</div>
+        <div class="name">Mohamed Almotasim Salih</div>
+      </div>
+      <p class="headline">Flutter apps that run themselves</p>
+      <div class="progress" role="progressbar" aria-label="Loading">
+        <div class="bar"></div>
+      </div>
+    </div>
+  </div>
   <script>
     window.addEventListener('flutter-first-frame', function () {
       var splash = document.getElementById('splash');

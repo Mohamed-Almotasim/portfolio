@@ -117,6 +117,20 @@ void main() {
           );
           await tester.pump(const Duration(milliseconds: 200));
         }
+        final scrollTarget = Platform.environment['SHOT_SCROLL'];
+        if (scrollTarget != null && scrollTarget.isNotEmpty) {
+          final target = find.text(scrollTarget);
+          if (target.evaluate().isNotEmpty) {
+            await tester.scrollUntilVisible(
+              target.first,
+              300,
+              scrollable: find.byType(Scrollable).first,
+            );
+            for (var i = 0; i < 10; i++) {
+              await tester.pump(const Duration(milliseconds: 100));
+            }
+          }
+        }
         await tester.runAsync(() async {
           final boundary =
               key.currentContext!.findRenderObject()! as RenderRepaintBoundary;

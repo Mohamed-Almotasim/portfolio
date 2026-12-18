@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:portfolio/app.dart';
 import 'package:portfolio/core/routing/app_router.dart';
 import 'package:portfolio/core/theme/app_typography.dart';
+import 'package:portfolio/shared/layout/deferred_page.dart';
 
 /// Every page a visitor can land on, including the redirecting old URLs.
 const allRoutes = [
@@ -67,9 +68,12 @@ Future<GoRouter> pumpApp(
 }
 
 /// The landing page loops background animations, so pumpAndSettle never
-/// settles; pump a fixed second instead.
+/// settles; pump a fixed second instead, awaiting any deferred chunk loads.
 Future<void> settle(WidgetTester tester) async {
   for (var i = 0; i < 5; i++) {
+    if (DeferredPage.hasPendingLoads) {
+      await tester.runAsync(DeferredPage.waitForPendingLoads);
+    }
     await tester.pump(const Duration(milliseconds: 200));
   }
 }

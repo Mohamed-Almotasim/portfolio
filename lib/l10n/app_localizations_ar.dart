@@ -97,7 +97,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get allReviewsFiverr => 'كل التقييمات على Fiverr';
 
   @override
+  String get handoffProofTitle => 'التسليم وسهولة الصيانة';
+
+  @override
   String get sectionHowIWork => 'كيف أعمل';
+
+  @override
+  String get pricingHostingNote => 'الاستضافة غير مشمولة.';
 
   @override
   String get sectionTellMe => 'أخبرني ماذا تبني';
@@ -407,7 +413,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get abCertificate =>
-      'شهادة بطاقة بيانات متجر Google Play — أكاديمية Google Play، 2026.';
+      'شهادة بطاقة بيانات متجر Google Play (96%، ديسمبر 2026) — أكاديمية Google Play.';
 
   @override
   String get abImportNote =>
@@ -434,7 +440,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ctStartingPrice =>
-      'تبدأ المشاريع عادةً من 100 دولار — راجع باقات Fiverr.';
+      'التطبيقات الصغيرة من 100\$، المخصّصة من 150\$، وإضافة الأتمتة والذكاء الاصطناعي +150\$ (الاستضافة غير مشمولة) — راجع باقات Fiverr.';
 
   @override
   String get ctFiverrPackages => 'باقات Fiverr';
@@ -849,6 +855,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get csProblem => 'المشكلة';
+
+  @override
+  String get csConstraint => 'القيد';
+
+  @override
+  String get csSolution => 'الحل';
 
   @override
   String get csApproach => 'النهج';

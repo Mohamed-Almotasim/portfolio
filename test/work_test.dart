@@ -86,7 +86,7 @@ void main() {
       final study = caseStudies.first;
       await pumpRoute(tester, AppRoutes.caseStudy(study.slug));
       expect(find.text(study.title), findsWidgets);
-      for (final heading in ['Problem', 'Approach', 'Result']) {
+      for (final heading in ['Problem', 'Constraint', 'Solution', 'Result']) {
         expect(find.text(heading), findsOneWidget);
       }
       expect(find.text('Next project'), findsOneWidget);

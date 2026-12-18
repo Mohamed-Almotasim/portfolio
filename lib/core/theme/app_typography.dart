@@ -125,20 +125,30 @@ abstract final class AppTypography {
   );
 }
 
-/// Loads every bundled face [AppTypography] uses; main() keeps the HTML
-/// splash up until this completes. Only these files are bundled.
-Future<void> preloadFonts() {
-  for (final w in [FontWeight.w400, FontWeight.w600]) {
-    GoogleFonts.ibmPlexSans(fontWeight: w);
-  }
+/// Loads only the bundled faces painted above the fold on the initial English
+/// home view; main() keeps the HTML splash up until this completes.
+Future<void> preloadAboveFoldFonts() {
+  GoogleFonts.ibmPlexSans(fontWeight: FontWeight.w400);
   for (final w in [FontWeight.w400, FontWeight.w500]) {
     GoogleFonts.ibmPlexMono(fontWeight: w);
   }
-  // Arabic too, so a language switch never shows fallback glyphs.
-  for (final w in [FontWeight.w400, FontWeight.w500, FontWeight.w600]) {
-    GoogleFonts.ibmPlexSansArabic(fontWeight: w);
-  }
+  // Needed for the navbar's 'ع' language toggle glyph on desktop.
+  GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.w600);
   final display = FontLoader(AppTypography.displayFamily)
     ..addFont(rootBundle.load(AppTypography._displayAsset));
   return Future.wait([GoogleFonts.pendingFonts(), display.load()]);
 }
+
+/// Warms below-the-fold SemiBold and Arabic body weights right after the first
+/// frame paints, so scrolling or switching to Arabic never shows fallback text.
+Future<void> preloadDeferredFonts() {
+  GoogleFonts.ibmPlexSans(fontWeight: FontWeight.w600);
+  for (final w in [FontWeight.w400, FontWeight.w500]) {
+    GoogleFonts.ibmPlexSansArabic(fontWeight: w);
+  }
+  return GoogleFonts.pendingFonts();
+}
+
+/// Loads every bundled face [AppTypography] uses (used by tests and screenshots).
+Future<void> preloadFonts() =>
+    Future.wait([preloadAboveFoldFonts(), preloadDeferredFonts()]);

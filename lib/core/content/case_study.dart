@@ -33,6 +33,7 @@ class CaseStudy {
     required this.tagline,
     required this.outcome,
     required this.problem,
+    required this.constraint,
     required this.solution,
     required this.result,
     required this.techStack,
@@ -55,6 +56,7 @@ class CaseStudy {
   /// One line: what changed because of the work.
   final String outcome;
   final String problem;
+  final String constraint;
   final String solution;
   final String result;
   final List<String> techStack;

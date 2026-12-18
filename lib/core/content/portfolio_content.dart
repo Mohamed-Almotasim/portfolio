@@ -26,7 +26,7 @@ const profile = Profile(
   photo: 'assets/images/profile.jpg',
   email: 'moalmotasim98@gmail.com',
   availability: 'Open to freelance projects',
-  responseTime: 'Usually within 1–2 hours',
+  responseTime: 'Within one business day',
   socials: [
     SocialLink(
       label: 'GitHub',
@@ -111,22 +111,29 @@ const caseStudies = [
         'An offline-first inventory and point-of-sale app for small shops, in '
         'Arabic and English.',
     problem:
-        'Small shops lose sales when the connection drops, and owners need to '
-        'trust that a cashier cannot change prices, stock or reports. The app '
-        'had to work on a cheap phone, in Arabic and English.',
+        'Small shops lose sales the moment mobile data drops, and owners need '
+        'certainty that a cashier cannot alter prices, adjust inventory '
+        'silently, or view owner-only profit reports.',
+    constraint:
+        'Had to run smoothly on low-cost Android phones with intermittent '
+        'connectivity, full Arabic RTL and English support, zero lost sales '
+        'offline, and strict owner/cashier separation in both navigation and '
+        'UI.',
     solution:
-        'Every sale is one database transaction: it saves the sale, decrements '
-        'stock after a guarded check, writes a stock movement per line and '
-        'queues the sync in a transactional outbox. A sync engine pushes the '
-        'queue with exponential backoff and resolves conflicts last-write-wins '
-        'with an audit entry. Owner and cashier permissions are enforced in '
-        'the application layer by one PermissionPolicy that the router guards '
-        'and the UI also use.',
+        'Chose Sembast (a pure-Dart embedded NoSQL store with single-file ACID '
+        'transactions and zero native SQLite binary overhead across Android '
+        'and web) so every sale commits atomically: saving the sale, '
+        'decrementing stock after a guarded non-negative check, writing an '
+        'immutable stock-movement audit entry per line, and queueing sync in a '
+        'transactional outbox. A sync engine drains the queue with exponential '
+        'backoff and audited last-write-wins conflict resolution, while one '
+        'PermissionPolicy enforces owner and cashier roles across both '
+        'GoRouter guards and the UI.',
     result:
-        'Two roles in one app with an audited stock log, a live owner '
-        'dashboard and full RTL. A hidden network lab simulates going offline, '
-        'latency and failures, and the whole flow is covered by tests that '
-        'run headlessly in CI.',
+        'Two roles in one offline-first app with an audited stock log, live '
+        'owner dashboard and full Arabic RTL. A hidden network lab simulates '
+        'offline drops, latency and failures, and the whole sale-and-sync flow '
+        'is covered by tests that run headlessly in CI.',
     techStack: ['Flutter', 'Riverpod 3', 'Sembast', 'GoRouter', 'Arabic RTL'],
     role: 'Solo developer',
     year: 2026,
@@ -166,15 +173,22 @@ const caseStudies = [
         'A spaced-repetition flashcard app with physics-based swipe grading, '
         'hand-painted stats and full Arabic support.',
     problem:
-        'Flashcard apps live or die on two things: a scheduler you can trust '
-        'and a study loop that feels good enough to come back to every day.',
+        'Flashcard apps live or die on two things: a spaced-repetition '
+        'scheduler learners can trust with months of study history, and a '
+        'tactile study loop fast enough to open every day.',
+    constraint:
+        'Scheduling math had to stay deterministic and testable without system '
+        'clock drift, swipe physics needed 60fps on mid-range phones with '
+        'reduced-motion support, and Arabic/English cards required full '
+        'bidirectional RTL without heavy chart packages.',
     solution:
-        'The SM-2 scheduler is a pure Dart module behind a Clock interface, '
-        'with table-driven tests that assert exact intervals. Study sessions '
-        'are a Notifier with sealed states. Cards flip in 3D and are graded '
-        'by swiping, driven by a SpringSimulation so release velocity carries '
-        'into the throw. Stats are computed from review logs and drawn with '
-        'CustomPainter.',
+        'Isolated the SM-2 spaced-repetition scheduler as a pure Dart module '
+        'behind an injectable Clock interface, computing easiness factor, '
+        'repetition step and next-due interval under table-driven tests that '
+        'assert exact review schedules. Study sessions run on a sealed-state '
+        'Notifier backed by drift (SQLite), cards flip in 3D and grade by '
+        'swiping via a SpringSimulation, and stats are rendered directly from '
+        'review logs with CustomPainter.',
     result:
         'A yearly heatmap, retention curve and maturity breakdown with no '
         'chart package, CSV/TSV import and JSON export, keyboard shortcuts on '
@@ -219,19 +233,25 @@ const caseStudies = [
         'A GPS-verified attendance tracker that helps teachers and college '
         'staff track attendance and spot at-risk students early.',
     problem:
-        'College attendance has to show a student was actually in the room, '
-        'and teachers need to see who is at risk of failing before final '
-        'grades are in.',
+        'College attendance has to prove a student was physically inside the '
+        'classroom, and teachers need early visibility into students at risk '
+        'of failing before final grades are in.',
+    constraint:
+        'Indoor GPS readings drift across budget Android handsets, students '
+        'may attempt remote check-ins or weak-signal spoof retries, and '
+        'teacher versus student records must be isolated server-side.',
     solution:
-        'Students check in from their phone and the app checks their GPS '
-        "position against the classroom's: within 30 m, widened by the "
-        'reported accuracy (up to 20 m), with a second high-accuracy reading '
-        'before rejecting. Teachers manage subjects, schedules, students and '
-        'grades, and Firestore security rules enforce role-based access.',
+        'Students check in from their phone and the app verifies GPS '
+        'coordinates against the classroom within a 30 m radius. To absorb '
+        'noisy indoor fixes without opening a spoofing loophole, reported '
+        'accuracy tolerance is strictly clamped (capped at 20 m) and any '
+        'borderline fix triggers a second high-accuracy GPS re-check before '
+        'rejecting. Teachers manage subjects, schedules, students and grades, '
+        'while Firestore security rules enforce role-based access.',
     result:
-        'Two roles in one app, grade export to PDF and CSV, and per-student '
-        'risk predictions built on transparent rules, so a teacher can see '
-        'why a student was flagged.',
+        'Two roles in one app with GPS-verified check-ins, grade export to PDF '
+        'and CSV, and per-student risk predictions built on transparent rules '
+        'so a teacher can see why a student was flagged.',
     techStack: ['Flutter', 'Firebase', 'Riverpod', 'GoRouter'],
     role: 'Flutter developer',
     year: 2026,
@@ -309,6 +329,23 @@ const proofStats = [
 /// Where "All reviews on Fiverr" leads.
 const fiverrProfileUrl = 'https://www.fiverr.com/mohamedalmotasi';
 
+/// Handoff & maintainability guarantees shown in the proof strip.
+const handoffGuarantees = [
+  'Clean architecture',
+  'Conservative plugin choices',
+  'Automated tests',
+  'Documented code',
+  'Full source ownership',
+  'Play deployment handled (5 client apps published)',
+];
+
+/// Verified trust signals paired with the handoff proof strip.
+const trustSignals = <(String, String)>[
+  ('Fiverr', '5.0 from 9 reviews'),
+  ('Google Play', '5 client apps published'),
+  ('Google Play Store Listing Certificate', '96% · Dec 2026'),
+];
+
 // Quoted as written on Fiverr; "…" marks a cut, nothing is reworded.
 const testimonials = [
   Testimonial(
@@ -321,7 +358,7 @@ const testimonials = [
   ),
   Testimonial(
     quote:
-        'Within about 15 minutes of a short conversation mohamedalmotasi gave '
+        'Within about 15 minutes of a short conversation mohamedalmotasim gave '
         'me a small series of instructions to follow and I solved the task '
         '… saved me about 10 hours of searching around on Google and Youtube '
         'trying to solve the problem myself. … Easy to work with and '
@@ -345,29 +382,33 @@ const testimonials = [
 
 const processSteps = [
   ProcessStep(
-    title: 'Discover',
+    title: 'Scope',
     description:
-        'We pin down the problem, the users and what "done" means before any code is written.',
+        'A short call to scope requirements, timeline and deliverables before '
+        'any offer is sent.',
     icon: Icons.travel_explore,
-  ),
-  ProcessStep(
-    title: 'Design',
-    description:
-        'Flows and screens are prototyped and agreed, so the build has no surprises.',
-    icon: Icons.design_services_outlined,
   ),
   ProcessStep(
     title: 'Build',
     description:
-        'Iterative delivery with a working build you can try every week, tests included.',
+        'Milestone-based build with working demos you can try; feedback within '
+        '48 hours.',
     icon: Icons.construction,
   ),
   ProcessStep(
-    title: 'Ship',
+    title: 'Handover',
     description:
-        'Store release or web deploy, monitoring, and a clean handover of the codebase.',
+        "Testing, Google Play publishing on the client's accounts, and "
+        'documented source handover.',
     icon: Icons.rocket_launch_outlined,
   ),
+];
+
+/// Pricing anchors shown under How I Work (hosting excluded, stated plainly).
+const pricingAnchors = <(String, String)>[
+  ('Small app', r'From $100'),
+  ('Custom app', r'From $150'),
+  ('Automation & AI add-on', r'+$150'),
 ];
 
 // TODO(me): adjust to how you actually like to work. Prices stay hidden
